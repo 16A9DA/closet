@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, Upl
 from sqlmodel import Session, select
 
 from app.db import get_session
-from app.models import Category, ClothingItem
+from app.models import Category, ClothingItem, Outfit
 from app.schemas import ItemCreate, ItemOut, ItemPatch
 from app.storage import Storage, get_storage
 
@@ -95,6 +95,9 @@ def delete_item(item_id: str, session: Session = Depends(get_session), storage: 
     item = load(session, item_id)
     if item.image_path:
         storage.delete(item.image_path)
+    for outfit in session.exec(select(Outfit)).all():
+        if item_id in outfit.item_ids:
+            session.delete(outfit)
     session.delete(item)
     session.commit()
     return Response(status_code=204)

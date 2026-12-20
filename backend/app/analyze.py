@@ -77,7 +77,13 @@ def extract(llm, images: list[bytes], ocr_text: str = "", hint: str = "") -> Sug
     content: list[dict] = [{"type": "text", "text": f"{hint}\nOCR text from label:\n{ocr_text}".strip()}]
     content += [image_block(i, sniff(i)) for i in images]
     chain = llm.with_structured_output(SuggestedFields)
-    return chain.invoke([("system", SYSTEM), ("human", content)])
+    return name_fallback(chain.invoke([("system", SYSTEM), ("human", content)]))
+
+
+def name_fallback(f: SuggestedFields) -> SuggestedFields:
+    if not f.name:
+        f.name = " ".join(p for p in (f.primary_color, f.subtype or (f.category.value if f.category else "")) if p).strip().capitalize()
+    return f
 
 
 def extract_from_text(llm, text: str) -> SuggestedFields:

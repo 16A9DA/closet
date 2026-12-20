@@ -78,6 +78,8 @@ final class Store {
         try await api.deleteItem(item.id)
         ImageStore.shared.remove(item.imagePath)
         items.removeAll { $0.id == item.id }
+        outfits.removeAll { $0.itemIds.contains(item.id) }
+        write(outfits, "outfits.json")
         outfits.removeAll { $0.itemIds.contains(item.id)  }
         write(items, "items.json")
     }

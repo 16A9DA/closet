@@ -97,3 +97,12 @@ def test_style_profile_roundtrip(client):
     assert client.get("/style-profile").json()["favorite_colors"] == []
     client.put("/style-profile", json={"preferred_fits": ["relaxed"], "favorite_colors": ["navy"], "occasions": ["work"]})
     assert client.get("/style-profile").json()["preferred_fits"] == ["relaxed"]
+
+
+def test_deleting_item_removes_its_outfits(client):
+    ids = seed(client, wardrobe())
+    tee = ids["Black tee"]
+    client.post("/outfits", json={"item_ids": [tee, ids["Beige chinos"], ids["White sneakers"]], "title": "T"})
+    client.post("/outfits", json={"item_ids": [ids["White Oxford shirt"], ids["Beige chinos"], ids["White sneakers"]], "title": "O"})
+    client.delete(f"/items/{tee}")
+    assert [o["title"] for o in client.get("/outfits").json()] == ["O"]

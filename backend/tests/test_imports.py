@@ -79,3 +79,8 @@ def test_fetch_og_handles_http_error(monkeypatch):
     transport = httpx.MockTransport(lambda req: httpx.Response(403))
     with pytest.raises(analyze.LinkError):
         analyze.fetch_og("https://x.com", httpx.Client(transport=transport))
+
+
+def test_name_fallback(client, use_llm):
+    use_llm(FakeLLM([SuggestedFields(primary_color="camel", subtype="overcoat")]))
+    assert client.post("/items/analyze", files=files()).json()["name"] == "Camel overcoat"
