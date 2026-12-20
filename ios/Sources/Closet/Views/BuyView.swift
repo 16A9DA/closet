@@ -10,7 +10,6 @@ struct BuyView: View {
     @State private var camera = false
     @State private var photo: UIImage?
     @State private var result: BuyResult?
-    @State private var ideas: BuyIdeas?
     @State private var busy = false
     @State private var errorText: String?
 
@@ -39,15 +38,10 @@ struct BuyView: View {
                     if let errorText { Text(errorText).font(.footnote).foregroundStyle(.red) }
                 }
                 if let result { resultSection(result) }
-                if let ideas {
-                    ideaSection("Worth buying", ideas.buy, tint: Theme.accent)
-                    ideaSection("Skip, you already have these", ideas.skip, tint: Theme.camel)
-                }
             }
             .scrollContentBackground(.hidden).background(Theme.bg)
             .navigationTitle("Buy or skip").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
-            .task { ideas = try? await store.api.buyIdeas() }
             .onChange(of: pick) { _, p in
                 Task {
                     guard let d = try? await p?.loadTransferable(type: Data.self), let img = UIImage(data: d) else { return }
@@ -73,22 +67,6 @@ struct BuyView: View {
             }
             ForEach(Array(r.examples.enumerated()), id: \.offset) { _, ids in
                 Text("With " + ids.compactMap { store.item($0)?.name }.joined(separator: ", ")).font(.footnote).foregroundStyle(Theme.muted)
-            }
-        }
-    }
-
-    private func ideaSection(_ title: String, _ list: [BuyIdea], tint: Color) -> some View {
-        Section(title) {
-            if list.isEmpty { Text("Nothing here.").font(.footnote).foregroundStyle(Theme.muted) }
-            ForEach(list) { idea in
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack {
-                        Text(idea.name).font(.system(size: 15, weight: .semibold))
-                        Spacer()
-                        if idea.verdict == "buy" { Text("+\(idea.unlocked)").font(.system(size: 13, weight: .bold)).foregroundStyle(tint) }
-                    }
-                    Text(idea.reason).font(.caption).foregroundStyle(Theme.muted)
-                }
             }
         }
     }

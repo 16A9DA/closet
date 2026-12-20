@@ -13,7 +13,7 @@ Features:
 - Lookbook. Save and favorite outfits.
 - Preview on me. Flat lay, or cutouts overlaid on your body photo using pose detection. Per slot swap. Sits behind a `VirtualTryOnService` protocol for a real try on model later.
 - Weather. Build tab, Dress for today's weather. One time location fix, or a typed temperature. The app reads the forecast from Open-Meteo (no key), then the scorer favors outfits whose total warmth fits the temperature and adds a rain penalty when no outerwear.
-- Buy or skip. Check a piece you are considering. Closet counts the new outfits it unlocks, flags near duplicates, and ranks generic ideas worth buying.
+- Buy or skip. Check a piece you are considering. Closet counts the new outfits it unlocks and flags near duplicates.
 - Smart import. Tag photo OCR on device, screenshot with garment crop, product link via public Open Graph tags, plain item photo with cutout. Sources merge and every field stays editable.
 
 How outfits are made:

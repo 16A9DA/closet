@@ -79,11 +79,6 @@ struct Brain {
         return await Task.detached { Buy.evaluate(items, Item(id: "candidate", draft: draft)) }.value
     }
 
-    func buyIdeas() async throws -> BuyIdeas {
-        let items = items
-        return await Task.detached { Buy.ideas(items) }.value
-    }
-
     static func outfits(_ items: [Item], fixed: [String], occasion: String?, count: Int, weather: Weather?, cands: [Candidate]) throws -> [SuggestedOutfit] {
         let mode: Mode = fixed.isEmpty ? .surprise : .anchor
         return cands.prefix(count).map { c in

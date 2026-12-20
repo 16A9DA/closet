@@ -4,39 +4,6 @@ enum Buy {
     static let good = 0.8
     static let cap = 12
 
-    static let archetypes: [(String, Category, String, Fit, Int, Int, String)] = [
-        ("White tee", .top, "white", .regular, 2, 1, "t-shirt"),
-        ("Black tee", .top, "black", .regular, 2, 1, "t-shirt"),
-        ("Grey hoodie", .top, "grey", .relaxed, 2, 3, "hoodie"),
-        ("White oxford shirt", .top, "white", .regular, 3, 2, "oxford shirt"),
-        ("Navy polo", .top, "navy", .regular, 3, 2, "polo"),
-        ("Navy quarter-zip", .layer, "navy", .regular, 3, 3, "quarter-zip"),
-        ("Grey crewneck sweater", .layer, "grey", .regular, 3, 3, "sweater"),
-        ("Cream knit sweater", .layer, "cream", .relaxed, 3, 3, "sweater"),
-        ("Black denim jacket", .outerwear, "black", .regular, 2, 3, "denim jacket"),
-        ("Navy overcoat", .outerwear, "navy", .regular, 4, 4, "long coat"),
-        ("Olive bomber", .outerwear, "olive", .regular, 2, 3, "bomber"),
-        ("Camel long coat", .outerwear, "camel", .regular, 4, 4, "long coat"),
-        ("Navy chinos", .bottom, "navy", .regular, 3, 2, "chinos"),
-        ("Beige chinos", .bottom, "beige", .regular, 3, 2, "chinos"),
-        ("Blue straight jeans", .bottom, "blue", .regular, 2, 2, "jeans"),
-        ("Black baggy jeans", .bottom, "black", .baggy, 2, 2, "jeans"),
-        ("Grey pleated trousers", .bottom, "grey", .relaxed, 4, 2, "pleated trousers"),
-        ("White sneakers", .shoes, "white", .regular, 2, 1, "sneakers"),
-        ("Black sneakers", .shoes, "black", .regular, 2, 1, "sneakers"),
-        ("Black derby shoes", .shoes, "black", .regular, 4, 1, "derby"),
-        ("Brown loafers", .shoes, "brown", .regular, 4, 1, "loafers"),
-        ("Brown leather boots", .shoes, "brown", .regular, 3, 2, "boots"),
-    ]
-
-    static func archetypeItems() -> [Item] {
-        archetypes.enumerated().map { n, a in
-            var d = Draft()
-            d.name = a.0; d.category = a.1; d.primaryColor = a.2; d.fit = a.3; d.formality = a.4; d.warmth = a.5; d.subtype = a.6
-            return Item(id: "idea-\(n)", draft: d)
-        }
-    }
-
     static func words(_ i: Item) -> Set<String> {
         Set(Colors.norm("\(i.subtype) \(i.name)").replacingOccurrences(of: "-", with: " ").split(separator: " ").map(String.init))
     }
@@ -97,19 +64,5 @@ enum Buy {
             verdict = "maybe"; reason = "It unlocks \(unlocked) outfits, fewer than a typical \(cat) you own (\(String(format: "%.0f", base)))."
         }
         return BuyResult(unlocked: unlocked, typical: (base * 10).rounded() / 10, duplicates: dupes, verdict: verdict, reason: reason, examples: examples)
-    }
-
-    static func ideas(_ items: [Item], limit: Int = 6) -> BuyIdeas {
-        var bases: [Category: Double] = [:]
-        var all: [BuyIdea] = []
-        for cand in archetypeItems() {
-            if bases[cand.category] == nil { bases[cand.category] = baseline(items, cand) }
-            let r = evaluate(items, cand, base: bases[cand.category])
-            all.append(BuyIdea(name: cand.name, category: cand.category, primaryColor: cand.primaryColor, subtype: cand.subtype,
-                               unlocked: r.unlocked, verdict: r.verdict, reason: r.reason, duplicates: r.duplicates))
-        }
-        let buy = all.filter { $0.verdict == "buy" }.sorted { $0.unlocked > $1.unlocked }.prefix(limit)
-        let skip = all.filter { $0.verdict == "skip" && !$0.duplicates.isEmpty }.prefix(limit)
-        return BuyIdeas(buy: Array(buy), skip: Array(skip))
     }
 }
