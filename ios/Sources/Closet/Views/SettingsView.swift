@@ -9,7 +9,6 @@ struct SettingsView: View {
     @State private var colors = ""
     @State private var occasions = ""
     @State private var status: String?
-    @State private var seeding = false
 
     var body: some View {
         NavigationStack {
@@ -28,11 +27,6 @@ struct SettingsView: View {
                     TextField("Occasions", text: $occasions)
                     Button("Save profile") { Task { await saveProfile() } }
                 }
-                #if DEBUG
-                Section("Debug") {
-                    Button(seeding ? "Loading..." : "Load sample wardrobe") { Task { await seed() } }.disabled(seeding)
-                }
-                #endif
             }
             .scrollContentBackground(.hidden).background(Theme.bg)
             .navigationTitle("Settings")
@@ -61,8 +55,4 @@ struct SettingsView: View {
         do { try await store.api.saveProfile(p); store.profile = p; status = "Profile saved." } catch { status = error.localizedDescription }
     }
 
-    private func seed() async {
-        seeding = true; defer { seeding = false }
-        do { try await Seed.load(into: store); status = "Loaded \(store.items.count) items." } catch { status = error.localizedDescription }
-    }
 }

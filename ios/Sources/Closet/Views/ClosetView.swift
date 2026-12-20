@@ -44,7 +44,7 @@ struct ClosetView: View {
                         }
                     }
                     if store.items.isEmpty && store.error == nil {
-                        Text("Nothing here yet. Tap + to add a piece, or load the sample wardrobe in Settings.").font(.footnote).foregroundStyle(Theme.muted).padding(.top, 20)
+                        Text("Nothing here yet. Tap + to add a piece.").font(.footnote).foregroundStyle(Theme.muted).padding(.top, 20)
                     }
                 }
                 .padding(.horizontal, 24).padding(.bottom, 60)

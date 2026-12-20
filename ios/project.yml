@@ -16,7 +16,6 @@ targets:
     platform: iOS
     sources:
       - Sources/Closet
-      - seed
     entitlements:
       path: Closet.entitlements
       properties:

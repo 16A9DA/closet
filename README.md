@@ -25,7 +25,7 @@ How outfits are made:
 ## Layout
 
 - `backend/`: FastAPI, SQLModel, LangGraph. Tests in `backend/tests`.
-- `ios/`: SwiftUI app, iOS 17+. `project.yml` is the XcodeGen spec. `ios/seed` holds sample cutouts.
+- `ios/`: SwiftUI app, iOS 17+. `project.yml` is the XcodeGen spec.
 
 ## Backend
 
@@ -51,7 +51,7 @@ xcodegen generate
 open Closet.xcodeproj
 ```
 
-Run on an iOS 17+ simulator. Open Settings, set the backend URL, tap Save and test connection, then Load sample wardrobe. The simulator reaches the backend at `http://localhost:8000`. On a real iPhone use your Mac's LAN IP as the base URL. The Share Extension needs a signing team to use its app group.
+Run on an iOS 17+ simulator. Open Settings, set the backend URL, tap Save and test connection. The simulator reaches the backend at `http://localhost:8000`. On a real iPhone use your Mac's LAN IP as the base URL. The Share Extension needs a signing team to use its app group.
 
 Re run `xcodegen generate` after adding Swift files.
 
