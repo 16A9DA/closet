@@ -23,6 +23,7 @@
 		8539C715E2506672E2DA23F9 /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 01EA0AF49469F62EFB9EE11A /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		87C604E235496D9411B5A2B6 /* LookbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3391AE1A7B93795B5AC92 /* LookbookView.swift */; };
 		9004716E82D5AA9565DE2C14 /* Buy.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED9A746E1800840654FD7CC /* Buy.swift */; };
+		9AE0C180A73F67AAEEAC3EA1 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FE05587DA814E9E9FF7F04 /* CameraPicker.swift */; };
 		A4639EAB58D58A09BB25600B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F0CBBA75AAD2AAC683D482 /* Models.swift */; };
 		ABB541F4C80F3C13BE089464 /* AddItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1531989C07874EC0A111004 /* AddItemView.swift */; };
 		ABE8B96DA29F028973EBD510 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1D81CC0EA8E487F89DF8CE /* Theme.swift */; };
@@ -87,6 +88,7 @@
 		E9205D839EF600A1E97B9B1F /* Rules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rules.swift; sourceTree = "<group>"; };
 		F142629D6240B5078B1A9379 /* Vision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vision.swift; sourceTree = "<group>"; };
 		F14CF31BE8A71AFB01C86B0F /* BuildView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildView.swift; sourceTree = "<group>"; };
+		F3FE05587DA814E9E9FF7F04 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -113,6 +115,7 @@
 				C1531989C07874EC0A111004 /* AddItemView.swift */,
 				F14CF31BE8A71AFB01C86B0F /* BuildView.swift */,
 				4B44DC08596A4BF9FEC2ED6E /* BuyView.swift */,
+				F3FE05587DA814E9E9FF7F04 /* CameraPicker.swift */,
 				B5B21BFE04C10F17BED08D50 /* ClosetView.swift */,
 				3ECE436DFF34E59EA7D8DF62 /* Components.swift */,
 				423DFE408F1BFD51DC6AA582 /* ItemDetailView.swift */,
@@ -290,6 +293,7 @@
 				5A62B5E3176CF2A639069C2B /* BuildView.swift in Sources */,
 				9004716E82D5AA9565DE2C14 /* Buy.swift in Sources */,
 				696C5914EDCC621186A3C15B /* BuyView.swift in Sources */,
+				9AE0C180A73F67AAEEAC3EA1 /* CameraPicker.swift in Sources */,
 				B5EFCBE0DC42549A62EEBAF8 /* Claude.swift in Sources */,
 				1FAAB9FD1E068D31A26E2071 /* ClosetApp.swift in Sources */,
 				80ABCDA96CFB67D34D4740C0 /* ClosetView.swift in Sources */,

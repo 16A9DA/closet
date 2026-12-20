@@ -8,13 +8,10 @@ struct AddItemView: View {
 
     @State private var draft = Draft()
     @State private var photoPick: PhotosPickerItem?
-    @State private var tagPick: PhotosPickerItem?
-    @State private var shotPick: PhotosPickerItem?
+    @State private var camera = false
     @State private var rawPhoto: UIImage?
     @State private var cutout: UIImage?
-    @State private var tagImage: UIImage?
     @State private var tagText = ""
-    @State private var shot: UIImage?
     @State private var link = ""
     @State private var busy = false
     @State private var errorText: String?
@@ -25,25 +22,20 @@ struct AddItemView: View {
             Form {
                 Section {
                     preview
-                    PhotosPicker(selection: $photoPick, matching: .images) { Label("Item photo", systemImage: "photo") }
-                    PhotosPicker(selection: $tagPick, matching: .images) {
-                        Label(tagImage == nil ? "Tag photo (reads the label)" : "Tag photo added", systemImage: "tag")
-                    }
-                    PhotosPicker(selection: $shotPick, matching: .images) {
-                        Label(shot == nil ? "Screenshot from gallery" : "Screenshot added", systemImage: "rectangle.on.rectangle")
-                    }
+                    Button { camera = true } label: { Label("Take a photo", systemImage: "camera") }
+                    PhotosPicker(selection: $photoPick, matching: .images) { Label("Choose from gallery", systemImage: "photo") }
                     HStack {
                         Image(systemName: "link").foregroundStyle(Theme.muted)
                         TextField("Product link", text: $link).textInputAutocapitalization(.never).keyboardType(.URL).autocorrectionDisabled()
                         if !link.isEmpty { Button("Fetch") { Task { await fetchLink() } }.disabled(busy) }
                     }
-                } header: { Text("Sources") } footer: {
-                    Text("Combine any of these. Fields merge, and everything stays editable.")
+                } header: { Text("Add from") } footer: {
+                    Text(Claude.ready ? "Claude fills in the details. Everything stays editable." : "Add your Claude key in Settings to auto fill details.")
                 }
                 Section {
                     Button { Task { await analyze() } } label: {
                         HStack { Text("Auto-fill from photos"); if busy { Spacer(); ProgressView() } }
-                    }.disabled(busy || (rawPhoto == nil && tagImage == nil && shot == nil))
+                    }.disabled(busy || rawPhoto == nil || !Claude.ready)
                     if let note { Text(note).font(.footnote).foregroundStyle(Theme.muted) }
                     if let errorText { Text(errorText).font(.footnote).foregroundStyle(.red) }
                 }
@@ -58,8 +50,9 @@ struct AddItemView: View {
                 }
             }
             .onChange(of: photoPick) { _, p in Task { await loadPhoto(p) } }
-            .onChange(of: tagPick) { _, p in Task { await loadTag(p) } }
-            .onChange(of: shotPick) { _, p in Task { await loadShot(p) } }
+            .fullScreenCover(isPresented: $camera) {
+                CameraPicker { img in Task { await loadImage(img) } }.ignoresSafeArea()
+            }
             .task {
                 if let initialLink, link.isEmpty {
                     link = initialLink
@@ -86,44 +79,24 @@ struct AddItemView: View {
 
     private func loadPhoto(_ p: PhotosPickerItem?) async {
         guard let img = await image(from: p) else { return }
-        busy = true; defer { busy = false }
+        await loadImage(img)
+    }
+
+    private func loadImage(_ img: UIImage) async {
+        busy = true
         rawPhoto = VisionKit2.upright(img)
         cutout = await VisionKit2.cutout(img)
-        if draft.source == .photo { draft.source = .photo }
-    }
-
-    private func loadTag(_ p: PhotosPickerItem?) async {
-        guard let img = await image(from: p) else { return }
-        busy = true; defer { busy = false }
-        tagImage = VisionKit2.upright(img, maxSide: 2000)
         tagText = await VisionKit2.ocr(img)
-        note = tagText.isEmpty ? "No text found on the tag." : "Tag text read on device."
-    }
-
-    private func loadShot(_ p: PhotosPickerItem?) async {
-        guard let img = await image(from: p) else { return }
-        shot = VisionKit2.upright(img, maxSide: 2000)
+        busy = false
+        if Claude.ready { await analyze() }
     }
 
     private func analyze() async {
+        guard let raw = rawPhoto, let data = raw.jpegData(compressionQuality: 0.8) else { return }
         busy = true; errorText = nil; defer { busy = false }
-        let api = store.api
         do {
-            if rawPhoto != nil || tagImage != nil {
-                let images = [rawPhoto, tagImage].compactMap { $0?.jpegData(compressionQuality: 0.8) }
-                let s = try await api.analyze(images: images, ocr: tagText)
-                draft.apply(s)
-                if tagImage != nil { draft.source = .tag }
-            }
-            if let shot, let data = shot.jpegData(compressionQuality: 0.8) {
-                let s = try await api.importScreenshot(data)
-                draft.apply(s)
-                if cutout == nil {
-                    let region = s.bbox.map { VisionKit2.crop(shot, $0) } ?? shot
-                    cutout = await VisionKit2.cutout(region)
-                }
-                draft.source = .screenshot
-            }
+            let sug = try await store.api.analyze(images: [data], ocr: tagText)
+            draft.apply(sug)
             note = "Filled what could be read. Check the fields below."
         } catch {
             errorText = error.localizedDescription
@@ -142,7 +115,7 @@ struct AddItemView: View {
             }
             note = "Link read. Check the fields below."
         } catch let e as APIError where e.status == 422 {
-            errorText = "That page blocked reading. Share a screenshot of the product instead."
+            errorText = "That page blocked reading. Take a photo or pick one from the gallery instead."
         } catch {
             errorText = error.localizedDescription
         }
