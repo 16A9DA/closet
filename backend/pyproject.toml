@@ -3,7 +3,7 @@ name = "closet-backend"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.168.3",
+    "fastapi[standard]>=0.168.3",
     "httpx>=0.29.0",
     "langchain-anthropic>=1.9.1",
     "langgraph>=1.3.5",
