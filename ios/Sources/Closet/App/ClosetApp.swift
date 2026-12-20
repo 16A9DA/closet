@@ -1,11 +1,11 @@
 import SwiftUI
 
 enum Tab: String, CaseIterable {
-    case closet = "Closet", build = "Build", lookbook = "Lookbook", settings = "Settings"
+    case closet = "Closet", outfits = "Outfits", lookbook = "Lookbook", settings = "Settings"
     var symbol: String {
         switch self {
         case .closet: "tshirt"
-        case .build: "sparkles"
+        case .outfits: "sparkles"
         case .lookbook: "book.closed"
         case .settings: "gearshape"
         }
@@ -38,7 +38,7 @@ struct RootView: View {
             Group {
                 switch tab {
                 case .closet: ClosetView()
-                case .build: BuildView()
+                case .outfits: OutfitsView()
                 case .lookbook: LookbookView()
                 case .settings: SettingsView()
                 }

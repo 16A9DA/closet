@@ -22,7 +22,7 @@ enum Theme {
     static let onAccent = Color(light: 0xffffff, dark: 0x20251a)
     static let wash = Color(light: 0xe6ead9, dark: 0x353d2c)
     static let surface = Color(light: 0xf2eee6, dark: 0x292b25)
-    static let photo = Color(light: 0xede8de, dark: 0x45453d)
+    static let photo = Color(light: 0xffffff, dark: 0x45453d)
     static let raised = Color(light: 0xfffcf6, dark: 0x20211d)
     static let glass = Color(light: 0xf6f2e9, dark: 0x2b2e25)
     static let line = Color(light: 0xe2dcd0, dark: 0x3a3d33)

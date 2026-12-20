@@ -16,7 +16,7 @@
 		39A6C638452B818DE66CEC92 /* Local.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC50D258065C7CABCEC46536 /* Local.swift */; };
 		4393C95BE309B5427E69AA6B /* WeatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20F741215D526144A95FF5AA /* WeatherView.swift */; };
 		4DE0CEB49BA361C3283A264E /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754823727C66FCA89DB8B64F /* PreviewView.swift */; };
-		5A62B5E3176CF2A639069C2B /* BuildView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F14CF31BE8A71AFB01C86B0F /* BuildView.swift */; };
+		4DE3738AA417B96186AB1CA2 /* SlotPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 197BA5732B91EF8EA84A7C27 /* SlotPicker.swift */; };
 		5C4C7D3427EFAAF4EAE2D288 /* DraftSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49AE1E3061F17E7352693D84 /* DraftSections.swift */; };
 		696C5914EDCC621186A3C15B /* BuyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B44DC08596A4BF9FEC2ED6E /* BuyView.swift */; };
 		6BFF34E9B2294B62FE2E3849 /* TryOn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48519EAA9380A8013FC4DFC2 /* TryOn.swift */; };
@@ -31,6 +31,7 @@
 		B5EFCBE0DC42549A62EEBAF8 /* Claude.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB792B449CAADEA12EE69D94 /* Claude.swift */; };
 		BD962C79120CCEDFFC588CAA /* SuggestionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37E81F1DC34772E4B74AF72 /* SuggestionsView.swift */; };
 		C51C7D1BAD402727DE7F6C86 /* Scorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFA5549061FAB25D9951405 /* Scorer.swift */; };
+		E4D05F6417B1A6D4C0B3CF4A /* OutfitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC83731C9AA49BC649E4EB17 /* OutfitsView.swift */; };
 		EB4B98F0810654434AF92F64 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1414B37EFF357B993A32F184 /* LocationService.swift */; };
 		EF33FEA8029DF0623A0A7BCB /* Vision.swift in Sources */ = {isa = PBXBuildFile; fileRef = F142629D6240B5078B1A9379 /* Vision.swift */; };
 		F8A19D6383CF9F6210D0990F /* ImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B70485D84B19B8B5C86357 /* ImageStore.swift */; };
@@ -64,6 +65,7 @@
 /* Begin PBXFileReference section */
 		01EA0AF49469F62EFB9EE11A /* ShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1414B37EFF357B993A32F184 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		197BA5732B91EF8EA84A7C27 /* SlotPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotPicker.swift; sourceTree = "<group>"; };
 		1C1D81CC0EA8E487F89DF8CE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		20F741215D526144A95FF5AA /* WeatherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherView.swift; sourceTree = "<group>"; };
 		3ECE436DFF34E59EA7D8DF62 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
@@ -88,8 +90,8 @@
 		DEFA5549061FAB25D9951405 /* Scorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scorer.swift; sourceTree = "<group>"; };
 		E37E81F1DC34772E4B74AF72 /* SuggestionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionsView.swift; sourceTree = "<group>"; };
 		E9205D839EF600A1E97B9B1F /* Rules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rules.swift; sourceTree = "<group>"; };
+		EC83731C9AA49BC649E4EB17 /* OutfitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutfitsView.swift; sourceTree = "<group>"; };
 		F142629D6240B5078B1A9379 /* Vision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vision.swift; sourceTree = "<group>"; };
-		F14CF31BE8A71AFB01C86B0F /* BuildView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildView.swift; sourceTree = "<group>"; };
 		F3FE05587DA814E9E9FF7F04 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -115,7 +117,6 @@
 			isa = PBXGroup;
 			children = (
 				C1531989C07874EC0A111004 /* AddItemView.swift */,
-				F14CF31BE8A71AFB01C86B0F /* BuildView.swift */,
 				4B44DC08596A4BF9FEC2ED6E /* BuyView.swift */,
 				F3FE05587DA814E9E9FF7F04 /* CameraPicker.swift */,
 				B5B21BFE04C10F17BED08D50 /* ClosetView.swift */,
@@ -123,8 +124,10 @@
 				49AE1E3061F17E7352693D84 /* DraftSections.swift */,
 				423DFE408F1BFD51DC6AA582 /* ItemDetailView.swift */,
 				C0D3391AE1A7B93795B5AC92 /* LookbookView.swift */,
+				EC83731C9AA49BC649E4EB17 /* OutfitsView.swift */,
 				754823727C66FCA89DB8B64F /* PreviewView.swift */,
 				4ECDCF395C183FBAF3DB9841 /* SettingsView.swift */,
+				197BA5732B91EF8EA84A7C27 /* SlotPicker.swift */,
 				E37E81F1DC34772E4B74AF72 /* SuggestionsView.swift */,
 				20F741215D526144A95FF5AA /* WeatherView.swift */,
 			);
@@ -293,7 +296,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				ABB541F4C80F3C13BE089464 /* AddItemView.swift in Sources */,
-				5A62B5E3176CF2A639069C2B /* BuildView.swift in Sources */,
 				9004716E82D5AA9565DE2C14 /* Buy.swift in Sources */,
 				696C5914EDCC621186A3C15B /* BuyView.swift in Sources */,
 				9AE0C180A73F67AAEEAC3EA1 /* CameraPicker.swift in Sources */,
@@ -308,10 +310,12 @@
 				EB4B98F0810654434AF92F64 /* LocationService.swift in Sources */,
 				87C604E235496D9411B5A2B6 /* LookbookView.swift in Sources */,
 				A4639EAB58D58A09BB25600B /* Models.swift in Sources */,
+				E4D05F6417B1A6D4C0B3CF4A /* OutfitsView.swift in Sources */,
 				4DE0CEB49BA361C3283A264E /* PreviewView.swift in Sources */,
 				2C1750370AB3983B51E2F4DB /* Rules.swift in Sources */,
 				C51C7D1BAD402727DE7F6C86 /* Scorer.swift in Sources */,
 				32747CC19AFDCBB07B2BBE0F /* SettingsView.swift in Sources */,
+				4DE3738AA417B96186AB1CA2 /* SlotPicker.swift in Sources */,
 				06E795B814F29A7E6A8B52F7 /* Store.swift in Sources */,
 				BD962C79120CCEDFFC588CAA /* SuggestionsView.swift in Sources */,
 				ABE8B96DA29F028973EBD510 /* Theme.swift in Sources */,

@@ -8,8 +8,7 @@ Add clothes from a photo, a tag, a screenshot or a link. Closet stores them by c
 
 Features:
 
-- Anchor mode. Tap one piece, get full outfits around it.
-- Builder mode. Fill slots in any order. Each slot ranks your items by match. Surprise me fills the rest.
+- Outfits tab. Filter your pieces, tap one, and see outfits built around it. Back to pick another.
 - Lookbook. Save and favorite outfits.
 - Preview on me. Flat lay, or cutouts overlaid on your body photo using pose detection. Per slot swap. Sits behind a `VirtualTryOnService` protocol for a real try on model later.
 - Weather. Build tab, Dress for today's weather. One time location fix, or a typed temperature. The app reads the forecast from Open-Meteo (no key), then the scorer favors outfits whose total warmth fits the temperature and adds a rain penalty when no outerwear.

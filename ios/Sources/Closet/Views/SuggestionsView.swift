@@ -22,9 +22,15 @@ struct SuggestionsView: View {
                             .font(.system(size: 14)).foregroundStyle(Theme.muted)
                     }
                 }
-                HStack(spacing: 5) {
-                    Image(systemName: "pin.fill").font(.system(size: 10))
-                    Text("\(anchor.name) pinned").font(.system(size: 11, weight: .semibold))
+                HStack(spacing: 12) {
+                    ItemImage(item: anchor).padding(8).frame(width: 96, height: 96).background(Theme.photo, in: RoundedRectangle(cornerRadius: 16))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(anchor.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
+                        HStack(spacing: 5) {
+                            Image(systemName: "pin.fill").font(.system(size: 10))
+                            Text("Pinned").font(.system(size: 11, weight: .semibold))
+                        }.foregroundStyle(Theme.accent)
+                    }
                 }
                 .foregroundStyle(Theme.accent).padding(.horizontal, 10).padding(.vertical, 6).background(Theme.wash, in: Capsule())
                 if loading { ProgressView().frame(maxWidth: .infinity).padding(.top, 40) }
