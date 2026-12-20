@@ -54,6 +54,31 @@ final class Store {
         write(items, "items.json")
     }
 
+    func readDesign(_ item: Item) async -> (details: String, formality: Int?)? {
+        guard Claude.ready, let img = ImageStore.shared.cached(item.imagePath) else { return nil }
+        let flat = UIGraphicsImageRenderer(size: img.size).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: img.size)); img.draw(at: .zero)
+        }
+        guard let data = flat.jpegData(compressionQuality: 0.8),
+              let s = try? await api.analyze(images: [data], ocr: ""), let d = s.details, !d.isEmpty else { return nil }
+        return (d, s.formality)
+    }
+
+    func rereadAll(progress: (Int, Int) -> Void) async -> Int {
+        let todo = items.filter { $0.details?.isEmpty ?? true }
+        var done = 0
+        for (n, item) in todo.enumerated() {
+            progress(n, todo.count)
+            guard let r = await readDesign(item), let idx = items.firstIndex(where: { $0.id == item.id }) else { continue }
+            items[idx].details = r.details
+            if let f = r.formality { items[idx].formality = f }
+            items[idx].updatedAt = stamp()
+            write(items, "items.json")
+            done += 1
+        }
+        return done
+    }
+
     func delete(_ item: Item) async throws {
         ImageStore.shared.remove(item.imagePath)
         items.removeAll { $0.id == item.id }

@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var occasions = ""
     @State private var status: String?
     @State private var apiKey = Claude.key
+    @State private var rereading = false
 
     var body: some View {
         NavigationStack {
@@ -18,6 +19,15 @@ struct SettingsView: View {
                 } header: { Text("Claude") } footer: {
                     Text("Used on this phone only. Turns on AI outfit ranking and reading photos, tags and screenshots.")
                 }
+                Section {
+                    Button(rereading ? "Reading..." : "Read design of all items") {
+                        Task {
+                            rereading = true; defer { rereading = false }
+                            let n = await store.rereadAll { i, total in status = "Reading \(i + 1) of \(total)..." }
+                            status = n == 0 ? "Nothing to read. Every item has details, or no Claude key." : "Read design for \(n) items."
+                        }
+                    }.disabled(rereading || !Claude.ready)
+                } footer: { Text("Claude reads each saved photo for pockets, graphics and cut, and updates formality. Skips items that already have details.") }
                 if let status { Text(status).font(.footnote).foregroundStyle(Theme.muted) }
                 Section("Style profile") {
                     TextField("Preferred fits (comma separated)", text: $fits)

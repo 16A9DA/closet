@@ -118,15 +118,11 @@ struct EditItemView: View {
     }
 
     private func readDesign() async {
-        guard Claude.ready, item.details?.isEmpty ?? true, let img = ImageStore.shared.cached(item.imagePath) else { return }
-        let flat = UIGraphicsImageRenderer(size: img.size).image { c in
-            UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: img.size)); img.draw(at: .zero)
-        }
-        guard let data = flat.jpegData(compressionQuality: 0.8) else { return }
+        guard item.details?.isEmpty ?? true else { return }
         reading = true; defer { reading = false }
-        guard let s = try? await store.api.analyze(images: [data], ocr: ""), let d = s.details, !d.isEmpty else { return }
-        draft.details = d
-        if let f = s.formality { draft.formality = f }
+        guard let r = await store.readDesign(item) else { return }
+        draft.details = r.details
+        if let f = r.formality { draft.formality = f }
     }
 }
 
