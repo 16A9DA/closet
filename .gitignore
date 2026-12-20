@@ -22,3 +22,11 @@ node_modules/
 dist/
 build/
 .DS_Store
+closet.db
+data/
+.pytest_cache/
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+.build/
