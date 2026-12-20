@@ -30,3 +30,5 @@ xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
 DerivedData/
 .build/
+
+docs/work/
