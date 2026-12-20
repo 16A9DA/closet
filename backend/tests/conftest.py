@@ -50,3 +50,50 @@ def make_item(client, **overrides):
     r = client.post("/items", data={"data": json.dumps(body)}, files=files)
     assert r.status_code == 201, r.text
     return r.json()
+
+
+class FakeStructured:
+    def __init__(self, llm, schema):
+        self.llm, self.schema = llm, schema
+
+    def invoke(self, messages):
+        self.llm.calls += 1
+        out = self.llm.responses.pop(0) if self.llm.responses else None
+        if isinstance(out, Exception):
+            raise out
+        return out
+
+
+class FakeLLM:
+    def __init__(self, responses=None):
+        self.responses = list(responses or [])
+        self.calls = 0
+
+    def with_structured_output(self, schema):
+        return FakeStructured(self, schema)
+
+
+@pytest.fixture
+def use_llm(client):
+    from app.llm import get_llm
+
+    def install(llm):
+        app.dependency_overrides[get_llm] = lambda: llm
+        return llm
+
+    from app.services_cache import suggest_cache
+    suggest_cache.data.clear()
+    return install
+
+
+def seed(client, items):
+    import json
+
+    ids = {}
+    for it in items:
+        body = {"name": it.name, "category": it.category.value, "primary_color": it.primary_color, "fit": it.fit.value,
+                "formality": it.formality, "warmth": it.warmth, "subtype": it.subtype}
+        r = client.post("/items", data={"data": json.dumps(body)})
+        assert r.status_code == 201, r.text
+        ids[it.name] = r.json()["id"]
+    return ids

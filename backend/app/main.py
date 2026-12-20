@@ -4,7 +4,7 @@ from fastapi import Depends, FastAPI
 
 from app.auth import require_token
 from app.db import init_db
-from app.routers import items
+from app.routers import items, outfits
 
 
 @asynccontextmanager
@@ -22,3 +22,4 @@ def health():
 
 
 app.include_router(items.router, dependencies=[Depends(require_token)])
+app.include_router(outfits.router, dependencies=[Depends(require_token)])
