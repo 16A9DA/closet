@@ -145,7 +145,7 @@ struct SuggestedOutfit: Codable, Identifiable, Hashable {
     var id: String { itemIds.joined(separator: "-") }
 }
 
-struct SuggestOut: Codable { var outfits: [SuggestedOutfit] }
+struct SuggestOut: Codable { var outfits: [SuggestedOutfit]; var aiRanked: Bool }
 struct RankedItem: Codable { var itemId: String; var score: Double }
 
 struct StyleProfile: Codable, Equatable {
@@ -184,7 +184,7 @@ struct WeatherInfo: Codable {
     var targetWarmth: [Int]
 }
 
-struct WeatherSuggest: Codable { var outfits: [SuggestedOutfit]; var weather: WeatherInfo }
+struct WeatherSuggest: Codable { var outfits: [SuggestedOutfit]; var aiRanked: Bool; var weather: WeatherInfo }
 
 extension Item {
     init(id: String, draft d: Draft, imagePath: String = "") {

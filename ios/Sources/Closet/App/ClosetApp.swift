@@ -44,6 +44,14 @@ struct RootView: View {
                 }
             }
             .safeAreaPadding(.bottom, 84)
+            if tab == .closet {
+                Button { store.adding = true } label: {
+                    Image(systemName: "plus").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.onAccent)
+                        .frame(width: 53, height: 53).background(Theme.accent, in: Circle()).shadow(color: .black.opacity(0.16), radius: 6, y: 4)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(.trailing, 24).padding(.bottom, 96)
+            }
             TabBar(tab: $tab)
         }
         .onChange(of: store.pendingLink) { _, new in

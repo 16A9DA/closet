@@ -8,6 +8,7 @@ final class Store {
     var outfits: [Outfit] = []
     var profile = StyleProfile()
     var pendingLink: String?
+    var adding = false
 
     private let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
 
@@ -17,7 +18,7 @@ final class Store {
         profile = read("profile.json") ?? StyleProfile()
     }
 
-    var api: Brain { Brain(items: items) }
+    var api: Brain { Brain(items: items, profile: profile) }
 
     func item(_ id: String) -> Item? { items.first { $0.id == id } }
 

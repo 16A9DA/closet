@@ -3,7 +3,6 @@ import SwiftUI
 struct ClosetView: View {
     @Environment(Store.self) private var store
     @State private var filter: Category?
-    @State private var adding = false
     @State private var buying = false
     @State private var selected: Item?
 
@@ -23,10 +22,6 @@ struct ClosetView: View {
                         Text("\(store.items.count) pieces").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.accent)
                             .padding(.horizontal, 10).padding(.vertical, 6).background(Theme.wash, in: Capsule())
                     }
-                    Button { adding = true } label: {
-                        Label("Add a piece", systemImage: "plus").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.onAccent)
-                            .frame(maxWidth: .infinity).padding(.vertical, 12).background(Theme.accent, in: Capsule())
-                    }.buttonStyle(.plain)
                     Button { buying = true } label: {
                         Label("Should I buy something?", systemImage: "cart").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.accent)
                             .padding(.horizontal, 12).padding(.vertical, 7).background(Theme.wash, in: Capsule())
@@ -46,20 +41,14 @@ struct ClosetView: View {
                         }
                     }
                     if store.items.isEmpty {
-                        Text("Nothing here yet. Tap Add a piece to start.").font(.footnote).foregroundStyle(Theme.muted).padding(.top, 20)
+                        Text("Nothing here yet. Tap + to add a piece.").font(.footnote).foregroundStyle(Theme.muted).padding(.top, 20)
                     }
                 }
                 .padding(.horizontal, 24).padding(.bottom, 60)
             }
-            .overlay(alignment: .bottomTrailing) {
-                Button { adding = true } label: {
-                    Image(systemName: "plus").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.onAccent)
-                        .frame(width: 53, height: 53).background(Theme.accent, in: Circle()).shadow(color: .black.opacity(0.16), radius: 6, y: 4)
-                }.padding(.trailing, 24).padding(.bottom, 8)
-            }
             .navigationDestination(item: $selected) { ItemDetailView(itemId: $0.id) }
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $adding) { AddItemView() }
+            .sheet(isPresented: Bindable(store).adding) { AddItemView() }
             .sheet(isPresented: $buying) { BuyView() }
             .sheet(isPresented: Binding(get: { store.pendingLink != nil }, set: { if !$0 { store.pendingLink = nil } })) {
                 AddItemView(initialLink: store.pendingLink)

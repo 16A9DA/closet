@@ -25,10 +25,39 @@ enum Coder {
 
 struct Brain {
     var items: [Item]
+    var profile = StyleProfile()
 
     func suggest(fixed: [String], occasion: String? = nil, count: Int = 3) async throws -> SuggestOut {
         let items = items
-        return SuggestOut(outfits: try await Task.detached { try Brain.outfits(items, fixed: fixed, occasion: occasion, count: count, weather: nil) }.value)
+        return try await run(fixed: fixed, occasion: occasion, count: count, weather: nil)
+    }
+
+    func run(fixed: [String], occasion: String?, count: Int, weather: Weather?) async throws -> SuggestOut {
+        let items = items, profile = profile
+        let cands = try await Task.detached { try Scorer(items, weather: weather).generate(fixed: fixed) }.value
+        let base = try Brain.outfits(items, fixed: fixed, occasion: occasion, count: count, weather: weather, cands: cands)
+        guard Claude.ready, !cands.isEmpty else { return SuggestOut(outfits: base, aiRanked: false) }
+        for _ in 0..<2 {
+            guard let picks = try? await Claude.rerank(items: items, candidates: cands, fixed: fixed, occasion: occasion, weather: weather, profile: profile, want: count),
+                  let out = Brain.validated(picks, items: items, fixed: fixed, weather: weather, mode: fixed.isEmpty ? .surprise : .anchor) else { continue }
+            return SuggestOut(outfits: out, aiRanked: true)
+        }
+        return SuggestOut(outfits: base, aiRanked: false)
+    }
+
+    static func validated(_ picks: [[String: String]], items: [Item], fixed: [String], weather: Weather?, mode: Mode) -> [SuggestedOutfit]? {
+        let byId = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let scorer = Scorer(items, weather: weather)
+        var out: [SuggestedOutfit] = []
+        for p in picks {
+            let ids = (p["ids"] ?? "").split(separator: ",").map(String.init)
+            let its = ids.compactMap { byId[$0] }
+            let cats = its.map(\.category)
+            guard its.count == ids.count, Set(ids).count == ids.count, Set(cats).count == cats.count,
+                  Scorer.required.allSatisfy(cats.contains), Set(fixed).isSubset(of: Set(ids)) else { return nil }
+            out.append(SuggestedOutfit(itemIds: ids, mode: mode, title: p["title"] ?? "", occasion: p["occasion"] ?? "", reason: p["reason"] ?? "", score: (scorer.score(its) * 10000).rounded() / 10000))
+        }
+        return out.isEmpty ? nil : out
     }
 
     func weatherSuggest(lat: Double?, lon: Double?, tempC: Double?, count: Int = 3) async throws -> WeatherSuggest {
@@ -36,10 +65,9 @@ struct Brain {
         if let tempC { weather = Weather(tempC: tempC) }
         else if let lat, let lon { weather = try await Brain.forecast(lat: lat, lon: lon) }
         else { throw APIError(status: 422, message: "need location or temperature") }
-        let items = items
-        let outs = try await Task.detached { try Brain.outfits(items, fixed: [], occasion: nil, count: count, weather: weather) }.value
+        let r = try await run(fixed: [], occasion: nil, count: count, weather: weather)
         let info = WeatherInfo(tempC: weather.tempC, rainChance: weather.rainChance, summary: weather.summary, targetWarmth: [weather.target.0, weather.target.1])
-        return WeatherSuggest(outfits: outs, weather: info)
+        return WeatherSuggest(outfits: r.outfits, aiRanked: r.aiRanked, weather: info)
     }
 
     func rankSlot(_ slot: Category, fixed: [String]) async throws -> [RankedItem] {
@@ -56,9 +84,9 @@ struct Brain {
         return await Task.detached { Buy.ideas(items) }.value
     }
 
-    static func outfits(_ items: [Item], fixed: [String], occasion: String?, count: Int, weather: Weather?) throws -> [SuggestedOutfit] {
+    static func outfits(_ items: [Item], fixed: [String], occasion: String?, count: Int, weather: Weather?, cands: [Candidate]) throws -> [SuggestedOutfit] {
         let mode: Mode = fixed.isEmpty ? .surprise : .anchor
-        return try Scorer(items, weather: weather).generate(fixed: fixed).prefix(count).map { c in
+        return cands.prefix(count).map { c in
             let avg = Double(c.items.reduce(0) { $0 + $1.formality }) / Double(c.items.count)
             return SuggestedOutfit(itemIds: c.ids, mode: mode, title: "\(fixed.isEmpty ? "Look" : c.items[0].name) look",
                                    occasion: occasion ?? (avg >= 4 ? "evening" : avg >= 3 ? "smart casual" : "casual"),
@@ -101,16 +129,21 @@ struct Brain {
         }
         let title = og("title"), image = og("image")
         if title.isEmpty && image.isEmpty { throw APIError(status: 422, message: "no tags") }
-        var s = Brain.guess(from: title + " " + og("description"))
+        let blurb = title + " " + og("description")
+        var s = Claude.ready ? ((try? await Claude.extract(images: [], text: "Product title: \(title)\nDescription: \(og("description"))")) ?? Brain.guess(from: blurb)) : Brain.guess(from: blurb)
         s.name = title
         s.imageUrl = image
         s.brand = og("site_name")
         return s
     }
 
-    func analyze(images: [Data], ocr: String) async throws -> Suggested { Brain.guess(from: ocr) }
+    func analyze(images: [Data], ocr: String) async throws -> Suggested {
+        if Claude.ready { return try await Claude.extract(images: images, text: "Item photo and or clothing tag.\nOCR text from label:\n\(ocr)") }
+        return Brain.guess(from: ocr)
+    }
 
     func importScreenshot(_ image: Data) async throws -> Suggested {
+        if Claude.ready { return try await Claude.extract(images: [image], text: "Screenshot of a product page, store app, or order confirmation. Include the garment bbox.") }
         guard let img = UIImage(data: image) else { return Suggested() }
         return Brain.guess(from: await VisionKit2.ocr(img))
     }

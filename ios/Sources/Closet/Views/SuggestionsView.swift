@@ -15,6 +15,9 @@ struct SuggestionsView: View {
                     Text("BUILT AROUND ONE PIECE").eyebrow().tracking(1.65)
                     Text("\(anchor.name) looks").font(.system(size: 31, weight: .semibold)).tracking(-0.95).foregroundStyle(Theme.ink)
                     if let result {
+                    if !result.aiRanked && !result.outfits.isEmpty {
+                        Text(Claude.ready ? "Claude was unavailable. Ranked by rules." : "Add your Claude key in Settings for AI ranking.").font(.footnote).foregroundStyle(Theme.muted)
+                    }
                         Text(result.outfits.isEmpty ? "Not enough pieces yet." : "\(result.outfits.count) outfit\(result.outfits.count == 1 ? "" : "s") from your closet.")
                             .font(.system(size: 14)).foregroundStyle(Theme.muted)
                     }
