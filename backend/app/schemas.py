@@ -128,3 +128,24 @@ class BuyIdea(BuyResult):
 class BuyIdeas(BaseModel):
     buy: list[BuyIdea]
     skip: list[BuyIdea]
+
+
+class WeatherIn(BaseModel):
+    lat: float | None = Field(None, ge=-90, le=90)
+    lon: float | None = Field(None, ge=-180, le=180)
+    temp_c: float | None = None
+    rain_chance: int = Field(0, ge=0, le=100)
+    fixed_item_ids: list[str] = []
+    occasion: str | None = None
+    count: int = Field(3, ge=1, le=10)
+
+
+class WeatherInfo(BaseModel):
+    temp_c: float
+    rain_chance: int
+    summary: str
+    target_warmth: tuple[int, int]
+
+
+class WeatherSuggestOut(SuggestOut):
+    weather: WeatherInfo

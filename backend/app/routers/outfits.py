@@ -7,7 +7,10 @@ from app.engine.graph import build_graph
 from app.engine.scorer import Scorer
 from app.llm import get_llm
 from app.models import ClothingItem, Outfit, StyleProfile
-from app.schemas import (OutfitIn, OutfitOut, RankedItem, RankSlotIn, StyleProfileIn, SuggestIn, SuggestOut)
+from app.engine.weather import Weather
+from app.schemas import (OutfitIn, OutfitOut, RankedItem, RankSlotIn, StyleProfileIn, SuggestIn, SuggestOut,
+                         WeatherInfo, WeatherIn, WeatherSuggestOut)
+from app.weather import get_weather_fetcher
 from app.services_cache import suggest_cache
 
 router = APIRouter(tags=["outfits"])
@@ -29,25 +32,42 @@ def scorer_for(session: Session) -> Scorer:
     return Scorer(session.exec(select(ClothingItem)).all())
 
 
-@router.post("/outfits/suggest", response_model=SuggestOut)
-def suggest(body: SuggestIn, session: Session = Depends(get_session), llm=Depends(get_llm)):
+def run_suggest(session, llm, fixed_ids, occasion, count, weather=None) -> SuggestOut:
     profile = profile_dict(session)
-    key = (tuple(sorted(body.fixed_item_ids)), body.occasion, body.count, wardrobe_version(session), str(profile))
+    key = (tuple(sorted(fixed_ids)), occasion, count, wardrobe_version(session), str(profile), weather.key() if weather else None)
     cached = suggest_cache.get(key)
     if cached is not None:
         return cached
     try:
-        scorer_for(session).validate_fixed(body.fixed_item_ids)
+        scorer_for(session).validate_fixed(fixed_ids)
     except KeyError as e:
         raise HTTPException(404, f"item not found: {e.args[0]}")
     except ValueError as e:
         raise HTTPException(422, str(e))
-    graph = build_graph(lambda: session.exec(select(ClothingItem)).all(), lambda: profile, llm)
-    state = graph.invoke({"fixed_ids": body.fixed_item_ids, "occasion": body.occasion, "count": body.count})
+    graph = build_graph(lambda: session.exec(select(ClothingItem)).all(), lambda: profile, llm, weather)
+    state = graph.invoke({"fixed_ids": fixed_ids, "occasion": occasion, "count": count})
     out = SuggestOut(outfits=state["result"], ai_ranked=state["ai_ranked"])
     if out.outfits:
         suggest_cache.put(key, out)
     return out
+
+
+@router.post("/outfits/suggest", response_model=SuggestOut)
+def suggest(body: SuggestIn, session: Session = Depends(get_session), llm=Depends(get_llm)):
+    return run_suggest(session, llm, body.fixed_item_ids, body.occasion, body.count)
+
+
+@router.post("/outfits/weather", response_model=WeatherSuggestOut)
+def weather_suggest(body: WeatherIn, session: Session = Depends(get_session), llm=Depends(get_llm), fetcher=Depends(get_weather_fetcher)):
+    if body.temp_c is not None:
+        weather = Weather(temp_c=body.temp_c, rain_chance=body.rain_chance)
+    elif body.lat is not None and body.lon is not None:
+        weather = fetcher(body.lat, body.lon)
+    else:
+        raise HTTPException(422, "need lat and lon, or temp_c")
+    out = run_suggest(session, llm, body.fixed_item_ids, body.occasion, body.count, weather)
+    info = WeatherInfo(temp_c=weather.temp_c, rain_chance=weather.rain_chance, summary=weather.summary, target_warmth=weather.target)
+    return WeatherSuggestOut(outfits=out.outfits, ai_ranked=out.ai_ranked, weather=info)
 
 
 @router.post("/outfits/rank-slot", response_model=list[RankedItem])

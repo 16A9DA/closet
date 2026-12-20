@@ -38,7 +38,7 @@ class State(TypedDict, total=False):
 SYSTEM = (
     "You are a menswear stylist. Choose the best outfits from the numbered candidates. "
     "Each pick must use only item ids from the wardrobe list, include every pinned id, and keep one item per slot. "
-    "Give a short title, an occasion label, and a reason of at most 15 words. Respect the style profile."
+    "Give a short title, an occasion label, and a reason of at most 15 words. Respect the style profile. If weather is given, favor outfits that suit it."
 )
 
 
@@ -52,12 +52,12 @@ def default_occasion(items) -> str:
     return "evening" if avg >= 4 else "smart casual" if avg >= 3 else "casual"
 
 
-def build_graph(load_items: Callable[[], list], load_profile: Callable[[], dict], llm: Any):
+def build_graph(load_items: Callable[[], list], load_profile: Callable[[], dict], llm: Any, weather=None):
     def load_wardrobe(state: State):
         return {"items": load_items(), "profile": load_profile()}
 
     def generate_candidates(state: State):
-        scorer = Scorer(state["items"])
+        scorer = Scorer(state["items"], weather)
         return {"candidates": scorer.generate(state["fixed_ids"], 15)}
 
     def llm_rerank(state: State):
@@ -67,6 +67,7 @@ def build_graph(load_items: Callable[[], list], load_profile: Callable[[], dict]
         payload = {
             "pinned": state["fixed_ids"],
             "occasion": state.get("occasion"),
+            "weather": weather.summary if weather else None,
             "style_profile": state["profile"],
             "want": state["count"],
             "wardrobe": [compact(i) for i in used.values()],
@@ -113,7 +114,7 @@ def build_graph(load_items: Callable[[], list], load_profile: Callable[[], dict]
         return {"retried": True}
 
     def respond(state: State):
-        scorer = Scorer(state["items"])
+        scorer = Scorer(state["items"], weather)
         mode = Mode.anchor if state["fixed_ids"] else Mode.surprise
         if state.get("valid"):
             by_id = {i.id: i for i in state["items"]}

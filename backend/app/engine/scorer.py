@@ -21,7 +21,8 @@ class Candidate:
 
 
 class Scorer:
-    def __init__(self, items):
+    def __init__(self, items, weather=None):
+        self.weather = weather
         self.items = list(items)
         self.by_id = {i.id: i for i in self.items}
         self.by_slot: dict[Category, list] = {c: [] for c in Category}
@@ -47,7 +48,8 @@ class Scorer:
         base = sum(pairs) / len(pairs) if pairs else 0.8
         bonus = sum(rules.variety_bonus(i) for i in items) / len(items)
         fill = sum(FILL_BONUS.get(i.category, 0) for i in items)
-        return base * rules.outfit_factor(items) + bonus + fill
+        factor = rules.outfit_factor(items) * (self.weather.factor(items) if self.weather else 1.0)
+        return base * factor + bonus + fill
 
     def validate_fixed(self, fixed_ids):
         fixed = []
