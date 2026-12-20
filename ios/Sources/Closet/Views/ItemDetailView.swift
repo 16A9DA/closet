@@ -42,6 +42,7 @@ struct ItemDetailView: View {
                         if !item.size.isEmpty { row("Size", item.size) }
                         row("Fit", item.fit.rawValue.capitalized)
                         row("Formality", "\(item.formality) / 5")
+                        if let d = item.details, !d.isEmpty { row("Design", d) }
                         row("Warmth", "\(item.warmth) / 5")
                         row("Season", item.seasons.isEmpty || item.seasons.contains("all") ? "All seasons" : item.seasons.map(\.capitalized).joined(separator: ", "))
                         if !item.sourceUrl.isEmpty { row("Source", item.sourceUrl) }
@@ -94,11 +95,12 @@ struct EditItemView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft = Draft()
     @State private var errorText: String?
+    @State private var reading = false
 
     var body: some View {
         NavigationStack {
             DraftForm(draft: $draft)
-                .navigationTitle("Edit tags").navigationBarTitleDisplayMode(.inline)
+                .navigationTitle(reading ? "Reading design..." : "Edit tags").navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                     ToolbarItem(placement: .confirmationAction) {
@@ -112,6 +114,19 @@ struct EditItemView: View {
                 .overlay(alignment: .bottom) { if let errorText { Text(errorText).font(.footnote).foregroundStyle(.red).padding() } }
         }
         .onAppear { draft = Draft(item) }
+        .task { await readDesign() }
+    }
+
+    private func readDesign() async {
+        guard Claude.ready, item.details?.isEmpty ?? true, let img = ImageStore.shared.cached(item.imagePath) else { return }
+        let flat = UIGraphicsImageRenderer(size: img.size).image { c in
+            UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: img.size)); img.draw(at: .zero)
+        }
+        guard let data = flat.jpegData(compressionQuality: 0.8) else { return }
+        reading = true; defer { reading = false }
+        guard let s = try? await store.api.analyze(images: [data], ocr: ""), let d = s.details, !d.isEmpty else { return }
+        draft.details = d
+        if let f = s.formality { draft.formality = f }
     }
 }
 
