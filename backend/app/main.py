@@ -2,8 +2,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
 
-from app.auth import require_token
-from app.db import init_db
+from app.core.auth import require_token
+from app.core.db import init_db
 from app.routers import buy, imports, items, outfits
 
 

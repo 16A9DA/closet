@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlmodel import Session, select
 
-from app.db import get_session
+from app.core.db import get_session
 from app.engine import buy
 from app.models import ClothingItem
 from app.schemas import BuyIdeas, BuyResult, ItemCreate

@@ -3,7 +3,7 @@ from functools import lru_cache
 from fastapi import Depends
 from langchain_anthropic import ChatAnthropic
 
-from app.config import Settings, get_settings
+from app.core.config import Settings, get_settings
 
 
 @lru_cache

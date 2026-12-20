@@ -2,7 +2,7 @@ import httpx
 import pytest
 from fastapi import HTTPException
 
-from app import weather as weather_mod
+from app.services import forecast as weather_mod
 from app.engine.scorer import Scorer
 from app.engine.weather import Weather
 from app.main import app

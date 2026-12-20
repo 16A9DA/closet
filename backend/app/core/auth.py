@@ -2,7 +2,7 @@ import secrets
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app.config import Settings, get_settings
+from app.core.config import Settings, get_settings
 
 bearer = HTTPBearer(auto_error=False)
 

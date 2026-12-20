@@ -41,7 +41,7 @@ def test_delete(client):
 
 
 def test_auth_disabled_when_token_empty(client):
-    from app.config import Settings, get_settings
+    from app.core.config import Settings, get_settings
     from app.main import app
     app.dependency_overrides[get_settings] = lambda: Settings(api_token="")
     client.headers.pop("Authorization")

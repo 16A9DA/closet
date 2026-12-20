@@ -4,10 +4,10 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile
 from sqlmodel import Session, select
 
-from app.db import get_session
+from app.core.db import get_session
 from app.models import Category, ClothingItem, Outfit
 from app.schemas import ItemCreate, ItemOut, ItemPatch
-from app.storage import Storage, get_storage
+from app.core.storage import Storage, get_storage
 
 router = APIRouter(prefix="/items", tags=["items"])
 

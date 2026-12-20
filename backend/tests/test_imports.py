@@ -1,8 +1,8 @@
 import httpx
 import pytest
 
-from app import analyze
-from app.analyze import BBox, SuggestedFields
+from app.services import analyze
+from app.services.analyze import BBox, SuggestedFields
 from tests.conftest import FakeLLM, png_bytes
 
 

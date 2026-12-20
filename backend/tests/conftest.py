@@ -6,10 +6,10 @@ from PIL import Image
 from sqlalchemy.pool import StaticPool
 from sqlmodel import Session, SQLModel, create_engine
 
-from app.config import Settings, get_settings
-from app.db import get_session
+from app.core.config import Settings, get_settings
+from app.core.db import get_session
 from app.main import app
-from app.storage import LocalStorage, get_storage
+from app.core.storage import LocalStorage, get_storage
 
 TOKEN = "test-token"
 
@@ -75,13 +75,13 @@ class FakeLLM:
 
 @pytest.fixture
 def use_llm(client):
-    from app.llm import get_llm
+    from app.services.llm import get_llm
 
     def install(llm):
         app.dependency_overrides[get_llm] = lambda: llm
         return llm
 
-    from app.services_cache import suggest_cache
+    from app.services.cache import suggest_cache
     suggest_cache.data.clear()
     return install
 

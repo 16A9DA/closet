@@ -2,16 +2,16 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy import func
 from sqlmodel import Session, select
 
-from app.db import get_session
+from app.core.db import get_session
 from app.engine.graph import build_graph
 from app.engine.scorer import Scorer
-from app.llm import get_llm
+from app.services.llm import get_llm
 from app.models import ClothingItem, Outfit, StyleProfile
 from app.engine.weather import Weather
 from app.schemas import (OutfitIn, OutfitOut, RankedItem, RankSlotIn, StyleProfileIn, SuggestIn, SuggestOut,
                          WeatherInfo, WeatherIn, WeatherSuggestOut)
-from app.weather import get_weather_fetcher
-from app.services_cache import suggest_cache
+from app.services.forecast import get_weather_fetcher
+from app.services.cache import suggest_cache
 
 router = APIRouter(tags=["outfits"])
 

@@ -2,7 +2,7 @@ from functools import lru_cache
 from sqlalchemy import Engine
 from sqlmodel import Session, SQLModel, create_engine
 
-from app.config import get_settings
+from app.core.config import get_settings
 
 
 @lru_cache

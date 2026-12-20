@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
-from app import analyze
-from app.analyze import LinkError, LinkRequest, SuggestedFields
-from app.llm import get_llm
+from app.services import analyze
+from app.services.analyze import LinkError, LinkRequest, SuggestedFields
+from app.services.llm import get_llm
 
 router = APIRouter(tags=["import"])
 
