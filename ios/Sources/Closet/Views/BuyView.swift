@@ -1,10 +1,14 @@
 import SwiftUI
+import PhotosUI
 
 struct BuyView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var draft = Draft()
     @State private var link = ""
+    @State private var pick: PhotosPickerItem?
+    @State private var camera = false
+    @State private var photo: UIImage?
     @State private var result: BuyResult?
     @State private var ideas: BuyIdeas?
     @State private var busy = false
@@ -14,13 +18,20 @@ struct BuyView: View {
         NavigationStack {
             Form {
                 Section {
+                    Button { camera = true } label: { Label("Take a photo", systemImage: "camera") }
+                    PhotosPicker(selection: $pick, matching: .images) { Label("Choose from gallery", systemImage: "photo") }
                     HStack {
                         Image(systemName: "link").foregroundStyle(Theme.muted)
                         TextField("Product link (optional)", text: $link).textInputAutocapitalization(.never).keyboardType(.URL).autocorrectionDisabled()
                         if !link.isEmpty { Button("Fetch") { Task { await fetch() } }.disabled(busy) }
                     }
                 } header: { Text("Something you are considering") }
-                DraftSections(draft: $draft)
+                if !draft.name.isEmpty {
+                    Section("Detected") {
+                        Text(draft.name).font(.system(size: 15, weight: .semibold))
+                        Text([draft.category.singular, draft.primaryColor].filter { !$0.isEmpty }.joined(separator: " · ")).font(.footnote).foregroundStyle(Theme.muted)
+                    }
+                }
                 Section {
                     Button { Task { await check() } } label: {
                         HStack { Text("Check it"); if busy { Spacer(); ProgressView() } }
@@ -37,6 +48,13 @@ struct BuyView: View {
             .navigationTitle("Buy or skip").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             .task { ideas = try? await store.api.buyIdeas() }
+            .onChange(of: pick) { _, p in
+                Task {
+                    guard let d = try? await p?.loadTransferable(type: Data.self), let img = UIImage(data: d) else { return }
+                    await read(img)
+                }
+            }
+            .fullScreenCover(isPresented: $camera) { CameraPicker { img in Task { await read(img) } }.ignoresSafeArea() }
         }
     }
 
@@ -82,6 +100,17 @@ struct BuyView: View {
             draft.apply(s); draft.source = .link; draft.sourceUrl = link
         } catch let e as APIError where e.status == 422 {
             errorText = "That page blocked reading. Fill the fields by hand."
+        } catch { errorText = error.localizedDescription }
+    }
+
+    private func read(_ img: UIImage) async {
+        busy = true; errorText = nil; defer { busy = false }
+        photo = VisionKit2.upright(img)
+        let text = await VisionKit2.ocr(img)
+        do {
+            if let data = photo?.jpegData(compressionQuality: 0.8) { draft.apply(try await store.api.analyze(images: [data], ocr: text)) }
+            if draft.name.isEmpty { draft.name = "Item" }
+            await check()
         } catch { errorText = error.localizedDescription }
     }
 
