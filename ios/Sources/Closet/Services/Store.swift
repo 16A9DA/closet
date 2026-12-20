@@ -9,6 +9,7 @@ final class Store {
     var profile = StyleProfile()
     var pendingLink: String?
     var adding = false
+    var buying = false
 
     private let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
 

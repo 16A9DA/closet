@@ -45,9 +45,9 @@ struct RootView: View {
             }
             .safeAreaPadding(.bottom, 84)
             if tab == .closet {
-                Button { store.adding = true } label: {
-                    Image(systemName: "plus").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.onAccent)
-                        .frame(width: 53, height: 53).background(Theme.accent, in: Circle()).shadow(color: .black.opacity(0.16), radius: 6, y: 4)
+                VStack(spacing: 12) {
+                    fab("cart") { store.buying = true }
+                    fab("plus") { store.adding = true }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                 .padding(.trailing, 24).padding(.bottom, 96)
@@ -57,6 +57,13 @@ struct RootView: View {
         .onChange(of: store.pendingLink) { _, new in
             if new != nil { tab = .closet }
         }
+    }
+}
+
+private func fab(_ symbol: String, action: @escaping () -> Void) -> some View {
+    Button(action: action) {
+        Image(systemName: symbol).font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.onAccent)
+            .frame(width: 53, height: 53).background(Theme.accent, in: Circle()).shadow(color: .black.opacity(0.16), radius: 6, y: 4)
     }
 }
 
