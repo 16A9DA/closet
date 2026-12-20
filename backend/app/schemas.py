@@ -107,3 +107,24 @@ class RankSlotIn(BaseModel):
 class RankedItem(BaseModel):
     item_id: str
     score: float
+
+
+class BuyResult(BaseModel):
+    unlocked: int
+    typical: float
+    duplicates: list[str]
+    verdict: str
+    reason: str
+    examples: list[list[str]]
+
+
+class BuyIdea(BuyResult):
+    name: str
+    category: Category
+    primary_color: str
+    subtype: str
+
+
+class BuyIdeas(BaseModel):
+    buy: list[BuyIdea]
+    skip: list[BuyIdea]
