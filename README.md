@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Closet logo" width="160" />
+  <a href="assets/demo.mp4"><img src="assets/logo.png" alt="Closet logo. Click to watch the launch video." width="160" /></a>
 </p>
 
 <h1 align="center">Closet</h1>
@@ -12,13 +12,7 @@
   Source available. All rights reserved.
 </p>
 
-<p align="center">
-  <a href="assets/demo.mp4">
-    <img src="assets/demo-poster.jpg" alt="Closet launch video. Click to play." width="260" />
-  </a>
-  <br />
-  <sub>Launch video, 22 seconds. Click the poster to play.</sub>
-</p>
+<p align="center"><a href="assets/demo.mp4">Watch the 22 second launch video</a></p>
 
 ## Overview
 
