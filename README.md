@@ -1,31 +1,73 @@
-# Closet
+<p align="center">
+  <img src="assets/logo.svg" alt="Closet logo" width="140" />
+</p>
 
-iOS wardrobe and outfit generator. SwiftUI app. Runs fully on the iPhone.
+<h1 align="center">Closet</h1>
+
+<p align="center">
+  iOS wardrobe and outfit generator. Runs fully on your iPhone.
+</p>
+
+<p align="center">
+  <a href="assets/demo.mp4">
+    <img src="assets/demo-poster.jpg" alt="Closet launch video. Click to play." width="260" />
+  </a>
+  <br />
+  <sub>Launch video, 22 seconds. Click the poster to play.</sub>
+</p>
 
 ## Overview
 
 Add clothes from a photo, a tag, a screenshot or a link. Closet stores them by category and builds outfits from what you own. Nothing is tuned to wardrobe size.
 
-Features:
+Platform: iOS 17+. UI: SwiftUI. Project generation: XcodeGen. No backend, no account, no hosted service.
 
-- Outfits tab. Filter your pieces, tap one, and see outfits built around it. Back to pick another.
-- Lookbook. Save and favorite outfits.
-- Preview on me. Flat lay, or cutouts overlaid on your body photo using pose detection. Per slot swap. Sits behind a `VirtualTryOnService` protocol for a real try on model later.
-- Weather. Build tab, Dress for today's weather. One time location fix, or a typed temperature. The app reads the forecast from Open-Meteo (no key), then the scorer favors outfits whose total warmth fits the temperature and adds a rain penalty when no outerwear.
-- Buy or skip. Check a piece you are considering. Closet counts the new outfits it unlocks and flags near duplicates.
-- Smart import. Tag photo OCR on device, screenshot with garment crop, product link via public Open Graph tags, plain item photo with cutout. Sources merge and every field stays editable.
+## Features
 
-How outfits are made:
+| Feature | What it does |
+| --- | --- |
+| Outfits tab | Filter your pieces, tap one, see outfits built around it. Go back to pick another. |
+| Lookbook | Save and favorite outfits. |
+| Preview on me | Flat lay, or cutouts overlaid on your body photo using pose detection. Per slot swap. Sits behind the `VirtualTryOnService` protocol so a real try on model can replace it later. |
+| Weather | Dress for today's weather. One time location fix, or a typed temperature. Forecast comes from Open-Meteo (no key). |
+| Buy or skip | Check a piece you are considering. Closet counts the new outfits it unlocks and flags near duplicates. |
+| Smart import | Tag photo OCR on device. Screenshot with garment crop. Product link via public Open Graph tags. Plain item photo with cutout. Sources merge and every field stays editable. |
 
-1. A pure Python scorer applies the style rules. Neutrals and accents, formality spread, shoe and bottom pairing, silhouette, warmth, variety. Pair scores are cached and beam search keeps it under 200ms for 200+ items.
-2. The scorer picks candidates. If a Claude key is set in Settings, Claude Haiku (`claude-haiku-5-5`) reranks them with structured output, the app validates the picks, retries once, then falls back to scorer order. The same key lets Claude read photos, tags, screenshots and link titles.
-3. Slot ranking for builder mode is deterministic. No LLM call.
+## How outfits are made
 
-## Layout
+1. The scorer applies style rules: neutrals and accents, formality spread, shoe and bottom pairing, silhouette, warmth, variety. Pair scores are cached and beam search keeps generation fast on 200+ items.
+2. Weather feeds the scorer. It favors outfits whose total warmth fits the temperature and adds a rain penalty when there is no outerwear.
+3. The scorer picks candidates. If a Claude key is set in Settings, Claude Haiku (`claude-haiku-5-5`) reranks them with structured output. The app validates the picks, retries once, then falls back to scorer order.
+4. Slot ranking in builder mode is deterministic. No LLM call.
 
-- `ios/`: SwiftUI app, iOS 17+. Runs fully on the phone. `Engine/` holds the scorer, rules and buy logic. `API/Local.swift` holds the brain: suggest, forecast, link import. `API/Claude.swift` calls Claude from the phone. `project.yml` is the XcodeGen spec.
+The scorer is deterministic and always works. The LLM is optional and only reranks.
 
-## Run
+## Project layout
+
+```
+ios/
+  project.yml                 XcodeGen spec
+  Sources/Closet/
+    App/                      App entry, Theme
+    API/Local.swift           Suggest, forecast, link import
+    API/Claude.swift          Claude calls from the phone
+    Engine/                   Scorer.swift, Rules.swift, Buy.swift
+    Models/                   Data models
+    Services/                 Store, ImageStore, Location, Vision, TryOn
+    Views/                    SwiftUI screens
+assets/                       Logo and launch video
+```
+
+## Install
+
+Requirements:
+
+- macOS with Xcode 15 or newer
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+- An iPhone on iOS 17 or newer
+- An Apple ID for personal team signing
+
+Steps:
 
 ```
 cd ios
@@ -33,9 +75,26 @@ xcodegen generate
 open Closet.xcodeproj
 ```
 
-Pick your iPhone, press Cmd+R. Sign with your personal team once. Items, outfits and photos are stored in the app's Documents folder. Network is used for the weather forecast, link import and Claude calls. The Claude key stays on the phone.
+Pick your iPhone and press Cmd+R. Sign with your personal team once. Set your own team under `DEVELOPMENT_TEAM` in `ios/project.yml` if the build asks for it.
 
 Re run `xcodegen generate` after adding Swift files.
+
+## Configuration
+
+Claude is optional. Open Settings in the app and paste an Anthropic API key to enable rerank and photo, tag, screenshot and link reading. Without a key, everything else works.
+
+## Privacy
+
+- Items, outfits and photos are stored in the app's Documents folder on the phone.
+- The Claude key stays on the phone.
+- Network use is limited to the weather forecast, link import and Claude calls.
+- Nothing is sent to a server owned by this project.
+
+## Assets and licensing
+
+- Logo: original hanger mark drawn for this project in `assets/logo.svg`. It uses plain geometric shapes and no third party artwork or fonts.
+- Launch video: built with HyperFrames. Sound effects are from [Kenney](https://kenney.nl/) (CC0). The video has no music track.
+- Code license: not yet specified. Add a `LICENSE` file before you redistribute.
 
 ## Scope
 
