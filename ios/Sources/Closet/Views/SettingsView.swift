@@ -2,8 +2,6 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(Store.self) private var store
-    @State private var baseURL = Config.baseURL
-    @State private var token = Config.token
     @State private var profile = StyleProfile()
     @State private var fits = ""
     @State private var colors = ""
@@ -13,14 +11,6 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    TextField("http://localhost:8000", text: $baseURL).textInputAutocapitalization(.never).keyboardType(.URL).autocorrectionDisabled()
-                    SecureField("Bearer token (optional)", text: $token)
-                    Button("Save and test connection") { Task { await test() } }
-                    if let status { Text(status).font(.footnote).foregroundStyle(Theme.muted) }
-                } header: { Text("Backend") } footer: {
-                    Text("Simulator: http://localhost:8000. On an iPhone use your Mac's LAN IP, for example http://192.168.1.20:8000.")
-                }
                 Section("Style profile") {
                     TextField("Preferred fits (comma separated)", text: $fits)
                     TextField("Favorite colors", text: $colors)
@@ -40,19 +30,9 @@ struct SettingsView: View {
 
     private func list(_ s: String) -> [String] { s.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
 
-    private func test() async {
-        Config.baseURL = baseURL.trimmingCharacters(in: .whitespaces)
-        Config.token = token
-        do {
-            try await store.api.health()
-            await store.refresh()
-            status = store.error == nil ? "Connected. \(store.items.count) items." : "Reachable, but: \(store.error ?? "")"
-        } catch { status = "Failed: \(error.localizedDescription)" }
-    }
-
     private func saveProfile() async {
         let p = StyleProfile(preferredFits: list(fits), favoriteColors: list(colors), occasions: list(occasions))
-        do { try await store.api.saveProfile(p); store.profile = p; status = "Profile saved." } catch { status = error.localizedDescription }
+        store.saveProfile(p); status = "Profile saved."
     }
 
 }

@@ -145,7 +145,7 @@ struct SuggestedOutfit: Codable, Identifiable, Hashable {
     var id: String { itemIds.joined(separator: "-") }
 }
 
-struct SuggestOut: Codable { var outfits: [SuggestedOutfit]; var aiRanked: Bool }
+struct SuggestOut: Codable { var outfits: [SuggestedOutfit] }
 struct RankedItem: Codable { var itemId: String; var score: Double }
 
 struct StyleProfile: Codable, Equatable {
@@ -184,4 +184,22 @@ struct WeatherInfo: Codable {
     var targetWarmth: [Int]
 }
 
-struct WeatherSuggest: Codable { var outfits: [SuggestedOutfit]; var aiRanked: Bool; var weather: WeatherInfo }
+struct WeatherSuggest: Codable { var outfits: [SuggestedOutfit]; var weather: WeatherInfo }
+
+extension Item {
+    init(id: String, draft d: Draft, imagePath: String = "") {
+        let now = ISO8601DateFormatter().string(from: Date())
+        self.init(id: id, name: d.name, category: d.category, subtype: d.subtype, brand: d.brand, productName: d.productName,
+                  material: d.material, size: d.size, care: d.care, primaryColor: d.primaryColor, secondaryColors: d.secondaryColors,
+                  pattern: d.pattern, fit: d.fit, formality: d.formality, warmth: d.warmth, seasons: d.seasons, source: d.source,
+                  sourceUrl: d.sourceUrl, imagePath: imagePath, timesWorn: 0, createdAt: now, updatedAt: now)
+    }
+
+    mutating func apply(_ d: Draft) {
+        self = Item(id: id, draft: d, imagePath: imagePath).with(timesWorn: timesWorn, createdAt: createdAt)
+    }
+
+    private func with(timesWorn: Int, createdAt: String) -> Item {
+        var i = self; i.timesWorn = timesWorn; i.createdAt = createdAt; return i
+    }
+}

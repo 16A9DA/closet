@@ -35,21 +35,17 @@ struct ClosetView: View {
                             }
                         }
                     }
-                    if let e = store.error, store.items.isEmpty {
-                        Text("Backend unreachable: \(e)").font(.footnote).foregroundStyle(Theme.muted)
-                    }
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())], spacing: 12) {
                         ForEach(shown) { item in
                             Button { selected = item } label: { ItemCard(item: item) }.buttonStyle(.plain)
                         }
                     }
-                    if store.items.isEmpty && store.error == nil {
+                    if store.items.isEmpty {
                         Text("Nothing here yet. Tap + to add a piece.").font(.footnote).foregroundStyle(Theme.muted).padding(.top, 20)
                     }
                 }
                 .padding(.horizontal, 24).padding(.bottom, 60)
             }
-            .refreshable { await store.refresh() }
             .overlay(alignment: .bottomTrailing) {
                 Button { adding = true } label: {
                     Image(systemName: "plus").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.onAccent)

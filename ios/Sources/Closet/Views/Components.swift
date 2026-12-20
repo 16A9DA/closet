@@ -14,7 +14,6 @@ struct ItemImage: View {
         }
         .task(id: item.imagePath) {
             image = ImageStore.shared.cached(item.imagePath)
-            if image == nil { image = await ImageStore.shared.load(item) }
         }
     }
 }

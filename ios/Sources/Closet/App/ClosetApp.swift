@@ -21,7 +21,6 @@ struct ClosetApp: App {
         WindowGroup {
             RootView()
                 .environment(store)
-                .task { await store.refresh() }
                 .onChange(of: phase) { _, new in
                     if new == .active { store.checkShared() }
                 }

@@ -27,7 +27,6 @@ struct WeatherView: View {
                     }
                     if let errorText { Text(errorText).font(.footnote).foregroundStyle(.red) }
                     if let result {
-                        if !result.aiRanked { Text("Ranked by rules only. AI ranking was unavailable.").font(.footnote).foregroundStyle(Theme.muted) }
                         ForEach(Array(result.outfits.enumerated()), id: \.element.id) { index, o in
                             let items = o.itemIds.compactMap { store.item($0) }.sorted { order($0.category) < order($1.category) }
                             OutfitCard(title: o.title, occasion: String(format: "%02d  /  %@", index + 1, o.occasion), reason: o.reason, items: items,
