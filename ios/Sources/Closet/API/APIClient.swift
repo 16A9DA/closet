@@ -126,6 +126,9 @@ struct APIClient {
         return try await send([RankedItem].self, "POST", "/outfits/rank-slot", json: Body(slot: slot, fixedItemIds: fixed))
     }
 
+    func evaluate(_ draft: Draft) async throws -> BuyResult { try await send(BuyResult.self, "POST", "/buy/evaluate", json: draft, timeout: 30) }
+    func buyIdeas() async throws -> BuyIdeas { try await send(BuyIdeas.self, "GET", "/buy/ideas", timeout: 60) }
+
     func saveOutfit(_ o: OutfitDraft) async throws -> Outfit { try await send(Outfit.self, "POST", "/outfits", json: o) }
     func toggleFavorite(_ id: String) async throws -> Outfit { try await send(Outfit.self, "PATCH", "/outfits/\(id)/favorite") }
     func deleteOutfit(_ id: String) async throws { try await raw("DELETE", "/outfits/\(id)") }

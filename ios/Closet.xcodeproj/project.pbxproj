@@ -23,6 +23,7 @@
 		5A62B5E3176CF2A639069C2B /* BuildView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F14CF31BE8A71AFB01C86B0F /* BuildView.swift */; };
 		612457A31EE6E4C2FD29123B /* white_oxford_shirt.png in Resources */ = {isa = PBXBuildFile; fileRef = 880A4DB6C5AEE2E9A959106C /* white_oxford_shirt.png */; };
 		6640B7C82A542762EC265215 /* cream_quarter_zip.png in Resources */ = {isa = PBXBuildFile; fileRef = 22F19F3B4F399A34F9F8BA85 /* cream_quarter_zip.png */; };
+		696C5914EDCC621186A3C15B /* BuyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B44DC08596A4BF9FEC2ED6E /* BuyView.swift */; };
 		6BFF34E9B2294B62FE2E3849 /* TryOn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48519EAA9380A8013FC4DFC2 /* TryOn.swift */; };
 		7FD2500068B805727260367F /* light_blue_shirt.png in Resources */ = {isa = PBXBuildFile; fileRef = F49BA1CC3D6FB3FE30053DF7 /* light_blue_shirt.png */; };
 		80ABCDA96CFB67D34D4740C0 /* ClosetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B21BFE04C10F17BED08D50 /* ClosetView.swift */; };
@@ -80,6 +81,7 @@
 		3ECE436DFF34E59EA7D8DF62 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		423DFE408F1BFD51DC6AA582 /* ItemDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemDetailView.swift; sourceTree = "<group>"; };
 		48519EAA9380A8013FC4DFC2 /* TryOn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TryOn.swift; sourceTree = "<group>"; };
+		4B44DC08596A4BF9FEC2ED6E /* BuyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyView.swift; sourceTree = "<group>"; };
 		4ECDCF395C183FBAF3DB9841 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		754823727C66FCA89DB8B64F /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
 		80E43D9A6EAE6EAF6BBF0D16 /* Closet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Closet.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -152,6 +154,7 @@
 			children = (
 				C1531989C07874EC0A111004 /* AddItemView.swift */,
 				F14CF31BE8A71AFB01C86B0F /* BuildView.swift */,
+				4B44DC08596A4BF9FEC2ED6E /* BuyView.swift */,
 				B5B21BFE04C10F17BED08D50 /* ClosetView.swift */,
 				3ECE436DFF34E59EA7D8DF62 /* Components.swift */,
 				423DFE408F1BFD51DC6AA582 /* ItemDetailView.swift */,
@@ -340,6 +343,7 @@
 				33591F4BD8112102DF5D8B7B /* APIClient.swift in Sources */,
 				ABB541F4C80F3C13BE089464 /* AddItemView.swift in Sources */,
 				5A62B5E3176CF2A639069C2B /* BuildView.swift in Sources */,
+				696C5914EDCC621186A3C15B /* BuyView.swift in Sources */,
 				1FAAB9FD1E068D31A26E2071 /* ClosetApp.swift in Sources */,
 				80ABCDA96CFB67D34D4740C0 /* ClosetView.swift in Sources */,
 				2863A1E35BEA7E34E769483B /* Components.swift in Sources */,

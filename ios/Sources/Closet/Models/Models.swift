@@ -153,3 +153,26 @@ struct StyleProfile: Codable, Equatable {
     var favoriteColors: [String] = []
     var occasions: [String] = []
 }
+
+struct BuyResult: Codable {
+    var unlocked: Int
+    var typical: Double
+    var duplicates: [String]
+    var verdict: String
+    var reason: String
+    var examples: [[String]]
+}
+
+struct BuyIdea: Codable, Identifiable {
+    var name: String
+    var category: Category
+    var primaryColor: String
+    var subtype: String
+    var unlocked: Int
+    var verdict: String
+    var reason: String
+    var duplicates: [String]
+    var id: String { name }
+}
+
+struct BuyIdeas: Codable { var buy: [BuyIdea]; var skip: [BuyIdea] }

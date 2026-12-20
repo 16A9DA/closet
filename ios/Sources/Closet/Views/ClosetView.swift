@@ -4,6 +4,7 @@ struct ClosetView: View {
     @Environment(Store.self) private var store
     @State private var filter: Category?
     @State private var adding = false
+    @State private var buying = false
     @State private var selected: Item?
 
     private var shown: [Item] { store.items.filter { filter == nil || $0.category == filter } }
@@ -22,6 +23,10 @@ struct ClosetView: View {
                         Text("\(store.items.count) pieces").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.accent)
                             .padding(.horizontal, 10).padding(.vertical, 6).background(Theme.wash, in: Capsule())
                     }
+                    Button { buying = true } label: {
+                        Label("Should I buy something?", systemImage: "cart").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.accent)
+                            .padding(.horizontal, 12).padding(.vertical, 7).background(Theme.wash, in: Capsule())
+                    }.buttonStyle(.plain)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 3) {
                             CategoryChip(label: "All", selected: filter == nil) { filter = nil }
@@ -54,6 +59,7 @@ struct ClosetView: View {
             .navigationDestination(item: $selected) { ItemDetailView(itemId: $0.id) }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $adding) { AddItemView() }
+            .sheet(isPresented: $buying) { BuyView() }
             .sheet(isPresented: Binding(get: { store.pendingLink != nil }, set: { if !$0 { store.pendingLink = nil } })) {
                 AddItemView(initialLink: store.pendingLink)
             }
