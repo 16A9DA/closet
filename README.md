@@ -1,11 +1,15 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Closet logo" width="140" />
+  <img src="assets/logo.png" alt="Closet logo" width="160" />
 </p>
 
 <h1 align="center">Closet</h1>
 
 <p align="center">
   iOS wardrobe and outfit generator. Runs fully on your iPhone.
+</p>
+
+<p align="center">
+  Source available. All rights reserved.
 </p>
 
 <p align="center">
@@ -90,12 +94,31 @@ Claude is optional. Open Settings in the app and paste an Anthropic API key to e
 - Network use is limited to the weather forecast, link import and Claude calls.
 - Nothing is sent to a server owned by this project.
 
-## Assets and licensing
+## Assets
 
-- Logo: original hanger mark drawn for this project in `assets/logo.svg`. It uses plain geometric shapes and no third party artwork or fonts.
+- Logo: original hanger mark drawn for this project in `assets/logo.svg`. It uses plain geometric shapes and no third party artwork or fonts. The same mark is the app icon in `ios/Sources/Closet/Assets.xcassets`.
 - Launch video: built with HyperFrames. Sound effects are from [Kenney](https://kenney.nl/) (CC0). The video has no music track.
-- Code license: not yet specified. Add a `LICENSE` file before you redistribute.
-
 ## Scope
 
 Built for personal use and run locally. No hosted deploy is planned. Fork it and build it with your own signing team.
+
+## Limits
+
+- Needs a real iPhone for camera, pose detection and location.
+- Forecast needs network. A typed temperature works offline.
+- Link import reads public Open Graph tags only. Pages that hide them import less.
+- Outfit scores are style heuristics, not fashion advice.
+
+## Contributing
+
+Issues and suggestions are welcome. Pull requests are not accepted unless agreed in an issue first.
+
+## License
+
+Copyright (c) 2026 Rayyan Ahmed. All rights reserved.
+
+The source is public so you can read and learn from it. Reading is the only permission granted. See `LICENSE`.
+
+## Credits
+
+Weather data: Open-Meteo. Sound effects in the launch video: Kenney (CC0). Third party data keeps its own license.
