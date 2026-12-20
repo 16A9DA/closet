@@ -16,7 +16,7 @@ struct SettingsView: View {
             Form {
                 Section {
                     TextField("http://localhost:8000", text: $baseURL).textInputAutocapitalization(.never).keyboardType(.URL).autocorrectionDisabled()
-                    SecureField("Bearer token", text: $token)
+                    SecureField("Bearer token (optional)", text: $token)
                     Button("Save and test connection") { Task { await test() } }
                     if let status { Text(status).font(.footnote).foregroundStyle(Theme.muted) }
                 } header: { Text("Backend") } footer: {

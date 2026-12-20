@@ -38,3 +38,11 @@ def test_delete(client):
     item = make_item(client)
     assert client.delete(f"/items/{item['id']}").status_code == 204
     assert client.get(f"/items/{item['id']}").status_code == 404
+
+
+def test_auth_disabled_when_token_empty(client):
+    from app.config import Settings, get_settings
+    from app.main import app
+    app.dependency_overrides[get_settings] = lambda: Settings(api_token="")
+    client.headers.pop("Authorization")
+    assert client.get("/items").status_code == 200

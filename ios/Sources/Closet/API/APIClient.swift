@@ -7,7 +7,7 @@ enum Config {
         set { UserDefaults.standard.set(newValue, forKey: "baseURL") }
     }
     static var token: String {
-        get { UserDefaults.standard.string(forKey: "token") ?? "dev-token" }
+        get { UserDefaults.standard.string(forKey: "token") ?? "" }
         set { UserDefaults.standard.set(newValue, forKey: "token") }
     }
 }
@@ -58,7 +58,7 @@ struct APIClient {
         guard let url = comps.url else { throw APIError(status: 0, message: "bad url") }
         var req = URLRequest(url: url, timeoutInterval: timeout)
         req.httpMethod = method
-        req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        if !token.isEmpty { req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if let json {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try APIClient.encoder.encode(AnyEncodable(json))

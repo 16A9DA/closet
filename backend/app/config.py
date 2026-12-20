@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    api_token: str = "dev-token"
+    api_token: str = ""
     anthropic_api_key: str = ""
     database_url: str = "sqlite:///./closet.db"
     storage_dir: str = "./data/images"
