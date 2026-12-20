@@ -66,6 +66,6 @@ Re run `xcodegen generate` after adding Swift files.
 - Buy or skip: `POST /buy/evaluate`, `GET /buy/ideas`
 - Health: `GET /health`
 
-## Not built yet
+## Scope
 
-- Backend deploy to Render or Azure.
+Built for personal use and run locally. No hosted deploy is planned. Fork it and run the backend on your own machine with your own `ANTHROPIC_API_KEY`.
