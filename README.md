@@ -19,13 +19,12 @@ Features:
 How outfits are made:
 
 1. A pure Python scorer applies the style rules. Neutrals and accents, formality spread, shoe and bottom pairing, silhouette, warmth, variety. Pair scores are cached and beam search keeps it under 200ms for 200+ items.
-2. Outfits come straight from scorer order. No LLM.
+2. The scorer picks candidates. If a Claude key is set in Settings, Claude Haiku (`claude-haiku-5-5`) reranks them with structured output, the app validates the picks, retries once, then falls back to scorer order. The same key lets Claude read photos, tags, screenshots and link titles.
 3. Slot ranking for builder mode is deterministic. No LLM call.
 
 ## Layout
 
-- `ios/`: SwiftUI app, iOS 17+. Runs fully on the phone. `Engine/` holds the scorer, rules and buy logic. `API/Local.swift` holds forecast, link import and text guessing. `project.yml` is the XcodeGen spec.
-- `backend/`: old FastAPI, SQLModel, LangGraph version. Not used by the app. Kept as the reference for the engine.
+- `ios/`: SwiftUI app, iOS 17+. Runs fully on the phone. `Engine/` holds the scorer, rules and buy logic. `API/Local.swift` holds the brain: suggest, forecast, link import. `API/Claude.swift` calls Claude from the phone. `project.yml` is the XcodeGen spec.
 
 ## Run
 
@@ -35,7 +34,7 @@ xcodegen generate
 open Closet.xcodeproj
 ```
 
-Pick your iPhone, press Cmd+R. Sign with your personal team once. Items, outfits and photos are stored in the app's Documents folder. Only the weather screen and link import use the network.
+Pick your iPhone, press Cmd+R. Sign with your personal team once. Items, outfits and photos are stored in the app's Documents folder. Network is used for the weather forecast, link import and Claude calls. The Claude key stays on the phone.
 
 Re run `xcodegen generate` after adding Swift files.
 
