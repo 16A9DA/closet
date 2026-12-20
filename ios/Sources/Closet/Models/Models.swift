@@ -57,6 +57,7 @@ struct Item: Codable, Identifiable, Hashable {
     var timesWorn: Int
     var createdAt: String
     var updatedAt: String
+    var details: String?
 }
 
 struct Draft: Codable {
@@ -77,6 +78,7 @@ struct Draft: Codable {
     var seasons: [String] = []
     var source: Source = .photo
     var sourceUrl = ""
+    var details = ""
 
     init() {}
 
@@ -85,7 +87,7 @@ struct Draft: Codable {
         productName = i.productName; material = i.material; size = i.size; care = i.care
         primaryColor = i.primaryColor; secondaryColors = i.secondaryColors; pattern = i.pattern
         fit = i.fit; formality = i.formality; warmth = i.warmth; seasons = i.seasons
-        source = i.source; sourceUrl = i.sourceUrl
+        source = i.source; sourceUrl = i.sourceUrl; details = i.details ?? ""
     }
 
     mutating func apply(_ s: Suggested) {
@@ -94,7 +96,7 @@ struct Draft: Codable {
         }
         set(\.name, s.name); set(\.subtype, s.subtype); set(\.brand, s.brand)
         set(\.productName, s.productName); set(\.material, s.material); set(\.size, s.size)
-        set(\.care, s.care); set(\.primaryColor, s.primaryColor); set(\.pattern, s.pattern)
+        set(\.care, s.care); set(\.primaryColor, s.primaryColor); set(\.pattern, s.pattern); set(\.details, s.details)
         if let c = s.category { category = c }
         if let f = s.fit { fit = f }
         if let v = s.formality { formality = v }
@@ -107,7 +109,7 @@ struct Draft: Codable {
 struct BBox: Codable { var x, y, w, h: Double }
 
 struct Suggested: Codable {
-    var name, subtype, brand, productName, material, size, care, primaryColor, pattern, price, productCode, imageUrl: String?
+    var name, subtype, brand, productName, material, size, care, primaryColor, pattern, price, productCode, imageUrl, details: String?
     var category: Category?
     var fit: Fit?
     var formality, warmth: Int?
@@ -178,7 +180,7 @@ extension Item {
         self.init(id: id, name: d.name, category: d.category, subtype: d.subtype, brand: d.brand, productName: d.productName,
                   material: d.material, size: d.size, care: d.care, primaryColor: d.primaryColor, secondaryColors: d.secondaryColors,
                   pattern: d.pattern, fit: d.fit, formality: d.formality, warmth: d.warmth, seasons: d.seasons, source: d.source,
-                  sourceUrl: d.sourceUrl, imagePath: imagePath, timesWorn: 0, createdAt: now, updatedAt: now)
+                  sourceUrl: d.sourceUrl, imagePath: imagePath, timesWorn: 0, createdAt: now, updatedAt: now, details: d.details.isEmpty ? nil : d.details)
     }
 
     mutating func apply(_ d: Draft) {

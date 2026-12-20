@@ -55,14 +55,14 @@ enum Claude {
             "name": ["type": "string"], "category": ["type": "string", "enum": Category.allCases.map(\.rawValue)],
             "subtype": ["type": "string"], "brand": ["type": "string"], "material": ["type": "string"], "size": ["type": "string"],
             "care": ["type": "string"], "primary_color": ["type": "string"], "secondary_colors": ["type": "array", "items": ["type": "string"]],
-            "pattern": ["type": "string"], "fit": ["type": "string", "enum": Fit.allCases.map(\.rawValue)],
+            "pattern": ["type": "string"], "details": ["type": "string"], "fit": ["type": "string", "enum": Fit.allCases.map(\.rawValue)],
             "formality": ["type": "integer", "minimum": 1, "maximum": 5], "warmth": ["type": "integer", "minimum": 1, "maximum": 5],
             "seasons": ["type": "array", "items": ["type": "string"]],
             "bbox": ["type": "object", "properties": ["x": ["type": "number"], "y": ["type": "number"], "w": ["type": "number"], "h": ["type": "number"]]],
         ],
     ]
 
-    static let extractSystem = "Extract clothing item attributes. Fill only what is visible or stated; leave unknown fields out. formality and warmth are integers 1 to 5. bbox is the garment bounding box as fractions of image width and height."
+    static let extractSystem = "Extract clothing item attributes. Fill only what is visible or stated; leave unknown fields out. details lists visible design features that affect where it can be worn: pockets (chest, patch, cargo), graphics, logos, prints, collar or neckline, buttons or zip, cuffs, distressing, stitching, sheen, cut. Keep it one short line. Formality must reflect the design, not just the garment type: a plain tee is 2, a tee with chest pockets, a graphic, or a logo is 1 to 2, a sleek dress shirt is 4 to 5. formality and warmth are integers 1 to 5. bbox is the garment bounding box as fractions of image width and height."
 
     static func extract(images: [Data], text t: String) async throws -> Suggested {
         guard ready else { throw APIError(status: 0, message: "Add your Claude key in Settings to read photos.") }
@@ -77,13 +77,13 @@ enum Claude {
 
     static func rerank(items: [Item], candidates: [Candidate], fixed: [String], occasion: String?, weather: Weather?, profile: StyleProfile, want: Int) async throws -> [[String: String]] {
         let used = Dictionary(candidates.flatMap(\.items).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let wardrobe = used.values.map { ["id": $0.id, "n": $0.name, "c": $0.category.rawValue, "col": $0.primaryColor, "fit": $0.fit.rawValue, "f": "\($0.formality)", "w": "\($0.warmth)"] }
+        let wardrobe = used.values.map { ["id": $0.id, "n": $0.name, "c": $0.category.rawValue, "col": $0.primaryColor, "fit": $0.fit.rawValue, "d": $0.details ?? "", "f": "\($0.formality)", "w": "\($0.warmth)"] }
         let payload: [String: Any] = [
             "pinned": fixed, "occasion": occasion ?? "", "weather": weather?.summary ?? "", "want": want,
             "style_profile": ["fits": profile.preferredFits, "colors": profile.favoriteColors, "occasions": profile.occasions],
             "wardrobe": wardrobe, "candidates": candidates.map(\.ids),
         ]
-        let sys = "You are a menswear stylist. Choose the best outfits from the candidate lists. Each pick must use only ids from the wardrobe, include every pinned id, and keep one item per slot. Give a short title, an occasion label, and a reason of at most 15 words. Respect the style profile. If weather is given, favor outfits that suit it."
+        let sys = "You are a menswear stylist. Choose the best outfits from the candidate lists. Each pick must use only ids from the wardrobe, include every pinned id, and keep one item per slot. Give a short title, an occasion label, and a reason of at most 15 words. Judge each item by its design details (field d), not only color and type. Pockets, graphics, logos, distressing, or a sporty or utility cut make an item casual, so keep it out of formal or smart occasions even if its formality number looks acceptable. Respect the style profile. If weather is given, favor outfits that suit it."
         let out = try await call(system: sys, content: [text(String(data: try JSONSerialization.data(withJSONObject: payload), encoding: .utf8) ?? "{}")], schema: rerankSchema)
         return (out["picks"] as? [[String: Any]] ?? []).prefix(want).map { p in
             ["ids": (p["item_ids"] as? [String] ?? []).joined(separator: ","), "title": p["title"] as? String ?? "", "occasion": p["occasion"] as? String ?? "", "reason": p["reason"] as? String ?? ""]
