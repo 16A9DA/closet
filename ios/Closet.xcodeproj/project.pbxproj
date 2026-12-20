@@ -24,6 +24,7 @@
 		8539C715E2506672E2DA23F9 /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 01EA0AF49469F62EFB9EE11A /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		87C604E235496D9411B5A2B6 /* LookbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3391AE1A7B93795B5AC92 /* LookbookView.swift */; };
 		9004716E82D5AA9565DE2C14 /* Buy.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED9A746E1800840654FD7CC /* Buy.swift */; };
+		91D0C40549AF082832AECB1D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E86B54078D7ED1F1011F721 /* Assets.xcassets */; };
 		9AE0C180A73F67AAEEAC3EA1 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FE05587DA814E9E9FF7F04 /* CameraPicker.swift */; };
 		A4639EAB58D58A09BB25600B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F0CBBA75AAD2AAC683D482 /* Models.swift */; };
 		ABB541F4C80F3C13BE089464 /* AddItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1531989C07874EC0A111004 /* AddItemView.swift */; };
@@ -78,6 +79,7 @@
 		80E43D9A6EAE6EAF6BBF0D16 /* Closet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Closet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		82850241705D13660B1BED4A /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		8E05580DB79F95C46E3E6353 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		8E86B54078D7ED1F1011F721 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A5F0CBBA75AAD2AAC683D482 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		A8B70485D84B19B8B5C86357 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
 		AB792B449CAADEA12EE69D94 /* Claude.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Claude.swift; sourceTree = "<group>"; };
@@ -184,6 +186,7 @@
 		B92511B25F7605BBC2A3145F /* Closet */ = {
 			isa = PBXGroup;
 			children = (
+				8E86B54078D7ED1F1011F721 /* Assets.xcassets */,
 				C53F954311C9D2EFDA46AFD2 /* API */,
 				4334C7881C61F717827E8015 /* App */,
 				B83305D203B54C45BA2F3D02 /* Engine */,
@@ -220,6 +223,7 @@
 			buildConfigurationList = E1A3E80A271DA41143E95412 /* Build configuration list for PBXNativeTarget "Closet" */;
 			buildPhases = (
 				4122891F4DCFF3FF37D1170E /* Sources */,
+				FC749F22D35051F9A9977075 /* Resources */,
 				37F13198391EDE9C05E11C47 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -289,6 +293,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FC749F22D35051F9A9977075 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91D0C40549AF082832AECB1D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		4122891F4DCFF3FF37D1170E /* Sources */ = {
