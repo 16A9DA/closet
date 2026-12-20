@@ -29,6 +29,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSPhotoLibraryUsageDescription: Pick clothing and body photos.
         NSCameraUsageDescription: Photograph clothes and tags.
+        NSLocationWhenInUseUsageDescription: Used once to check today's weather for outfit suggestions.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
     settings:

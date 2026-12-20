@@ -27,6 +27,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Photograph clothes and tags.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Used once to check today's weather for outfit suggestions.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Pick clothing and body photos.</string>
 	<key>UILaunchScreen</key>

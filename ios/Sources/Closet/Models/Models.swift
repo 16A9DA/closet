@@ -176,3 +176,12 @@ struct BuyIdea: Codable, Identifiable {
 }
 
 struct BuyIdeas: Codable { var buy: [BuyIdea]; var skip: [BuyIdea] }
+
+struct WeatherInfo: Codable {
+    var tempC: Double
+    var rainChance: Int
+    var summary: String
+    var targetWarmth: [Int]
+}
+
+struct WeatherSuggest: Codable { var outfits: [SuggestedOutfit]; var aiRanked: Bool; var weather: WeatherInfo }

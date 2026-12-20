@@ -12,6 +12,7 @@ Features:
 - Builder mode. Fill slots in any order. Each slot ranks your items by match. Surprise me fills the rest.
 - Lookbook. Save and favorite outfits.
 - Preview on me. Flat lay, or cutouts overlaid on your body photo using pose detection. Per slot swap. Sits behind a `VirtualTryOnService` protocol for a real try on model later.
+- Weather. Build tab, Dress for today's weather. One time location fix, or a typed temperature. Backend reads the forecast from Open-Meteo (no key), then the scorer favors outfits whose total warmth fits the temperature and adds a rain penalty when no outerwear.
 - Buy or skip. Check a piece you are considering. Closet counts the new outfits it unlocks, flags near duplicates, and ranks generic ideas worth buying.
 - Smart import. Tag photo OCR on device, screenshot with garment crop, product link via public Open Graph tags, plain item photo with cutout. Sources merge and every field stays editable.
 
@@ -61,10 +62,10 @@ Re run `xcodegen generate` after adding Swift files.
 - Outfits: `POST /outfits/suggest`, `POST /outfits/rank-slot`
 - Lookbook: `GET /outfits`, `POST /outfits`, `PATCH /outfits/{id}/favorite`, `DELETE /outfits/{id}`
 - Profile: `GET /style-profile`, `PUT /style-profile`
+- Weather: `POST /outfits/weather`
 - Buy or skip: `POST /buy/evaluate`, `GET /buy/ideas`
 - Health: `GET /health`
 
 ## Not built yet
 
-- Weather based suggestions.
 - Backend deploy to Render or Azure.

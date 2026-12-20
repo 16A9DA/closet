@@ -129,6 +129,11 @@ struct APIClient {
     func evaluate(_ draft: Draft) async throws -> BuyResult { try await send(BuyResult.self, "POST", "/buy/evaluate", json: draft, timeout: 30) }
     func buyIdeas() async throws -> BuyIdeas { try await send(BuyIdeas.self, "GET", "/buy/ideas", timeout: 60) }
 
+    func weatherSuggest(lat: Double?, lon: Double?, tempC: Double?, count: Int = 3) async throws -> WeatherSuggest {
+        struct Body: Encodable { var lat: Double?; var lon: Double?; var tempC: Double?; var count: Int }
+        return try await send(WeatherSuggest.self, "POST", "/outfits/weather", json: Body(lat: lat, lon: lon, tempC: tempC, count: count), timeout: 30)
+    }
+
     func saveOutfit(_ o: OutfitDraft) async throws -> Outfit { try await send(Outfit.self, "POST", "/outfits", json: o) }
     func toggleFavorite(_ id: String) async throws -> Outfit { try await send(Outfit.self, "PATCH", "/outfits/\(id)/favorite") }
     func deleteOutfit(_ id: String) async throws { try await raw("DELETE", "/outfits/\(id)") }

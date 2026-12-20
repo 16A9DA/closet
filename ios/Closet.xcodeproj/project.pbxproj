@@ -16,6 +16,7 @@
 		33591F4BD8112102DF5D8B7B /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB332168546BD6CEB9EA9EC2 /* APIClient.swift */; };
 		34C3322F0E5BC5EA84DE72A6 /* white_sneakers.png in Resources */ = {isa = PBXBuildFile; fileRef = 1D84EB9A6ED431FF1AC9EFE9 /* white_sneakers.png */; };
 		3B165EB876E29340AA4DAFFD /* camel_long_coat.png in Resources */ = {isa = PBXBuildFile; fileRef = 0A11F737B102F5F04281BE7B /* camel_long_coat.png */; };
+		4393C95BE309B5427E69AA6B /* WeatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20F741215D526144A95FF5AA /* WeatherView.swift */; };
 		4642FCD2A5379A416D436744 /* navy_quarter_zip.png in Resources */ = {isa = PBXBuildFile; fileRef = AA05E7EECDA913E6C8E359B1 /* navy_quarter_zip.png */; };
 		493C251BF3E99677F0917AD5 /* grey_pleated_balloon_pants.png in Resources */ = {isa = PBXBuildFile; fileRef = 0574ABAA3AC31EAE32954075 /* grey_pleated_balloon_pants.png */; };
 		4DE0CEB49BA361C3283A264E /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754823727C66FCA89DB8B64F /* PreviewView.swift */; };
@@ -39,6 +40,7 @@
 		D46CD43A8D53C024B396E543 /* black_baggy_jeans.png in Resources */ = {isa = PBXBuildFile; fileRef = FEB11FF26951A8343A56DB96 /* black_baggy_jeans.png */; };
 		E791A55F0636F4D2BEBA0895 /* beige_chinos.png in Resources */ = {isa = PBXBuildFile; fileRef = E8AA43D8DBE529618BCCD4CC /* beige_chinos.png */; };
 		EAE103A9438A4096F0B6D952 /* black_tee.png in Resources */ = {isa = PBXBuildFile; fileRef = 8A6377666D37E14373DA8D4E /* black_tee.png */; };
+		EB4B98F0810654434AF92F64 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1414B37EFF357B993A32F184 /* LocationService.swift */; };
 		EF33FEA8029DF0623A0A7BCB /* Vision.swift in Sources */ = {isa = PBXBuildFile; fileRef = F142629D6240B5078B1A9379 /* Vision.swift */; };
 		F8A19D6383CF9F6210D0990F /* ImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B70485D84B19B8B5C86357 /* ImageStore.swift */; };
 		F8B8A38FE905D3EF9F934AF4 /* grey_quarter_zip.png in Resources */ = {isa = PBXBuildFile; fileRef = 8CF7EF26ADBC22C79570B6D2 /* grey_quarter_zip.png */; };
@@ -73,8 +75,10 @@
 		01EA0AF49469F62EFB9EE11A /* ShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0574ABAA3AC31EAE32954075 /* grey_pleated_balloon_pants.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = grey_pleated_balloon_pants.png; sourceTree = "<group>"; };
 		0A11F737B102F5F04281BE7B /* camel_long_coat.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = camel_long_coat.png; sourceTree = "<group>"; };
+		1414B37EFF357B993A32F184 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
 		1C1D81CC0EA8E487F89DF8CE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		1D84EB9A6ED431FF1AC9EFE9 /* white_sneakers.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = white_sneakers.png; sourceTree = "<group>"; };
+		20F741215D526144A95FF5AA /* WeatherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherView.swift; sourceTree = "<group>"; };
 		22F19F3B4F399A34F9F8BA85 /* cream_quarter_zip.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = cream_quarter_zip.png; sourceTree = "<group>"; };
 		3A7156914BBE9C1F531AAA14 /* black_derby_shoes.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = black_derby_shoes.png; sourceTree = "<group>"; };
 		3B95EF4513C26B2174107DA6 /* olive_puffer.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = olive_puffer.png; sourceTree = "<group>"; };
@@ -162,6 +166,7 @@
 				754823727C66FCA89DB8B64F /* PreviewView.swift */,
 				4ECDCF395C183FBAF3DB9841 /* SettingsView.swift */,
 				E37E81F1DC34772E4B74AF72 /* SuggestionsView.swift */,
+				20F741215D526144A95FF5AA /* WeatherView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -179,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				A8B70485D84B19B8B5C86357 /* ImageStore.swift */,
+				1414B37EFF357B993A32F184 /* LocationService.swift */,
 				997BEDB92FCD829B721D2060 /* Seed.swift */,
 				82850241705D13660B1BED4A /* Store.swift */,
 				48519EAA9380A8013FC4DFC2 /* TryOn.swift */,
@@ -349,6 +355,7 @@
 				2863A1E35BEA7E34E769483B /* Components.swift in Sources */,
 				F8A19D6383CF9F6210D0990F /* ImageStore.swift in Sources */,
 				2003D373B7EA3FB1EAA2313D /* ItemDetailView.swift in Sources */,
+				EB4B98F0810654434AF92F64 /* LocationService.swift in Sources */,
 				87C604E235496D9411B5A2B6 /* LookbookView.swift in Sources */,
 				A4639EAB58D58A09BB25600B /* Models.swift in Sources */,
 				4DE0CEB49BA361C3283A264E /* PreviewView.swift in Sources */,
@@ -359,6 +366,7 @@
 				ABE8B96DA29F028973EBD510 /* Theme.swift in Sources */,
 				6BFF34E9B2294B62FE2E3849 /* TryOn.swift in Sources */,
 				EF33FEA8029DF0623A0A7BCB /* Vision.swift in Sources */,
+				4393C95BE309B5427E69AA6B /* WeatherView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

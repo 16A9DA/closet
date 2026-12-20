@@ -8,6 +8,7 @@ struct BuildView: View {
     @State private var note: String?
     @State private var preview: PreviewTarget?
     @State private var title = ""
+    @State private var weatherOpen = false
 
     private let slots: [Category] = [.outerwear, .layer, .top, .bottom, .shoes, .accessory]
     private var chosen: [Item] { slots.compactMap { picks[$0].flatMap(store.item) } }
@@ -22,6 +23,10 @@ struct BuildView: View {
                         SlotRow(category: slot, item: picks[slot].flatMap(store.item), onTap: { picking = slot },
                                 onClear: { picks[slot] = nil })
                     }
+                    Button { weatherOpen = true } label: {
+                        Label("Dress for today's weather", systemImage: "cloud.sun").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.accent)
+                            .padding(.horizontal, 12).padding(.vertical, 7).background(Theme.wash, in: Capsule())
+                    }.buttonStyle(.plain)
                     Button { Task { await surprise() } } label: {
                         HStack { if busy { ProgressView() } else { Image(systemName: "wand.and.stars") }; Text("Surprise me").font(.system(size: 16, weight: .semibold)) }
                             .foregroundStyle(Theme.accent).frame(maxWidth: .infinity).frame(height: 48).background(Theme.wash, in: Capsule())
@@ -45,6 +50,7 @@ struct BuildView: View {
                 SlotPicker(slot: slot, fixed: picks.filter { $0.key != slot }.map(\.value)) { id in picks[slot] = id }
             }
             .sheet(item: $preview) { PreviewView(items: $0.items) }
+            .sheet(isPresented: $weatherOpen) { WeatherView() }
         }
     }
 
