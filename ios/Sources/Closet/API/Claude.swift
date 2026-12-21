@@ -75,6 +75,32 @@ enum Claude {
         return s
     }
 
+    static let adviseSchema: [String: Any] = [
+        "type": "object",
+        "properties": ["verdict": ["type": "string", "enum": ["buy", "skip", "maybe"]], "reason": ["type": "string"],
+                       "similar_ids": ["type": "array", "items": ["type": "string"]]],
+        "required": ["verdict", "reason", "similar_ids"],
+    ]
+
+    static func brief(_ i: Item) -> [String: String] {
+        ["id": i.id, "name": i.name, "type": i.subtype, "cat": i.category.rawValue, "color": i.primaryColor, "pattern": i.pattern,
+         "fit": i.fit.rawValue, "formality": "\(i.formality)", "warmth": "\(i.warmth)", "design": i.details ?? "", "material": i.material]
+    }
+
+    static func advise(candidate: Item, items: [Item], rules: BuyResult) async throws -> (verdict: String, reason: String, similar: [String]) {
+        let payload: [String: Any] = [
+            "considering": brief(candidate), "wardrobe": items.prefix(120).map(brief),
+            "rule_check": ["new_outfits_unlocked": rules.unlocked, "typical_for_category": rules.typical, "rule_verdict": rules.verdict],
+        ]
+        let sys = "You are the user's personal stylist. They are deciding whether to buy one item. Look at their whole wardrobe and judge honestly, like a friend with taste, not a salesperson. Judge by design, not only color and type: cut, fit, pockets, graphics, formality, material, and the job the item does. Say skip if something they own already does the same job, even if small details differ, such as pocket count or stitching. Say buy if it fills a real gap, such as a formality level, a cut, a color family, a season, or a missing pairing. Say maybe if it is close. List the owned item ids it overlaps with in similar_ids, empty if none. Write reason as 1 to 3 short sentences spoken to the user, naming the owned items you compare against and what is the same or different. No hype."
+        let out = try await call(system: sys, content: [text(String(data: try JSONSerialization.data(withJSONObject: payload), encoding: .utf8) ?? "{}")], schema: adviseSchema)
+        guard let v = out["verdict"] as? String, ["buy", "skip", "maybe"].contains(v), let r = out["reason"] as? String, !r.isEmpty else {
+            throw APIError(status: 502, message: "Claude returned no advice.")
+        }
+        let ids = Set(items.map(\.id))
+        return (v, r, (out["similar_ids"] as? [String] ?? []).filter(ids.contains))
+    }
+
     static func rerank(items: [Item], candidates: [Candidate], fixed: [String], occasion: String?, weather: Weather?, profile: StyleProfile, want: Int) async throws -> [[String: String]] {
         let used = Dictionary(candidates.flatMap(\.items).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let wardrobe = used.values.map { ["id": $0.id, "n": $0.name, "c": $0.category.rawValue, "col": $0.primaryColor, "fit": $0.fit.rawValue, "d": $0.details ?? "", "f": "\($0.formality)", "w": "\($0.warmth)"] }

@@ -77,7 +77,12 @@ struct Brain {
 
     func evaluate(_ draft: Draft) async throws -> BuyResult {
         let items = items
-        return await Task.detached { Buy.evaluate(items, Item(id: "candidate", draft: draft)) }.value
+        let cand = Item(id: "candidate", draft: draft)
+        var r = await Task.detached { Buy.evaluate(items, cand) }.value
+        if Claude.ready, let a = try? await Claude.advise(candidate: cand, items: items, rules: r) {
+            r.verdict = a.verdict; r.reason = a.reason; r.duplicates = a.similar
+        }
+        return r
     }
 
     static func outfits(_ items: [Item], fixed: [String], occasion: String?, count: Int, weather: Weather?, cands: [Candidate]) throws -> [SuggestedOutfit] {
