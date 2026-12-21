@@ -8,8 +8,31 @@ enum Buy {
         Set(Colors.norm("\(i.subtype) \(i.name)").replacingOccurrences(of: "-", with: " ").split(separator: " ").map(String.init))
     }
 
+    static let markers = ["pocket", "cargo", "graphic", "logo", "print", "pleat", "distress", "ripped", "stripe", "check", "zip", "ribbed"]
+
+    static func design(_ i: Item) -> Set<String> {
+        let t = "\(i.subtype) \(i.name) \(i.details ?? "") \(i.pattern)".lowercased()
+        return Set(markers.filter { t.contains($0) })
+    }
+
+    static func style(_ i: Item) -> String {
+        switch i.category {
+        case .bottom: Rules.bottomKind(i)
+        case .shoes: Rules.shoeKind(i)
+        default: "neutral"
+        }
+    }
+
+    static func sameColor(_ a: Item, _ b: Item) -> Bool { a.category == b.category && Colors.norm(a.primaryColor) == Colors.norm(b.primaryColor) }
+
+    static func sameStyle(_ a: Item, _ b: Item) -> Bool {
+        let ka = style(a), kb = style(b)
+        return (ka == kb || ka == "neutral" || kb == "neutral") && design(a) == design(b)
+    }
+
     static func isDuplicate(_ a: Item, _ b: Item) -> Bool {
-        guard a.category == b.category, abs(a.formality - b.formality) <= 1, Colors.norm(a.primaryColor) == Colors.norm(b.primaryColor) else { return false }
+        guard sameColor(a, b), abs(a.formality - b.formality) <= 1, sameStyle(a, b) else { return false }
+        if a.category == .bottom, style(a) == style(b), style(a) != "neutral" { return true }
         let wa = words(a), wb = words(b)
         let shared = wa.intersection(wb).subtracting(["the", "a", "and", Colors.norm(a.primaryColor), Colors.norm(b.primaryColor)])
         return !shared.isEmpty || wa.isEmpty || wb.isEmpty
@@ -52,6 +75,7 @@ enum Buy {
         let base = base ?? baseline(items, cand)
         let dupes = items.filter { isDuplicate($0, cand) }.map(\.id)
         let cat = cand.category.rawValue
+        let lookalikes = items.filter { sameColor($0, cand) && !dupes.contains($0.id) }
         var verdict: String, reason: String
         if unlocked == 0 {
             verdict = "skip"; reason = "It would not form a good outfit with what you own."
@@ -62,6 +86,10 @@ enum Buy {
             verdict = "buy"; reason = "It unlocks \(unlocked) new outfits, at least as many as a typical \(cat) you own."
         } else {
             verdict = "maybe"; reason = "It unlocks \(unlocked) outfits, fewer than a typical \(cat) you own (\(String(format: "%.0f", base)))."
+        }
+        if dupes.isEmpty, let l = lookalikes.first {
+            let how = style(l) != style(cand) && style(l) != "neutral" && style(cand) != "neutral" ? "a \(style(cand)) cut versus your \(style(l)) one" : "a different design"
+            reason += " Same color as your \(l.name), but \(how)."
         }
         return BuyResult(unlocked: unlocked, typical: (base * 10).rounded() / 10, duplicates: dupes, verdict: verdict, reason: reason, examples: examples)
     }
