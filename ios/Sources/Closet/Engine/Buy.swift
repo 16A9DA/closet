@@ -12,7 +12,9 @@ enum Buy {
 
     static func design(_ i: Item) -> Set<String> {
         let t = "\(i.subtype) \(i.name) \(i.details ?? "") \(i.pattern)".lowercased()
-        return Set(markers.filter { t.contains($0) })
+        var m = Set(markers.filter { t.contains($0) })
+        if i.category == .bottom || m.contains("cargo") { m.remove("pocket") }
+        return m
     }
 
     static func style(_ i: Item) -> String {
