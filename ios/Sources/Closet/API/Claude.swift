@@ -9,18 +9,18 @@ enum Claude {
     static var ready: Bool { !key.isEmpty }
 
     static func call(system: String, content: [[String: Any]], schema: [String: Any]) async throws -> [String: Any] {
-        var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!, timeoutInterval: 45)
+        var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!, timeoutInterval: 60)
         req.httpMethod = "POST"
         req.setValue(key, forHTTPHeaderField: "x-api-key")
         req.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
         req.setValue("application/json", forHTTPHeaderField: "content-type")
         let body: [String: Any] = [
-            "model": model, "max_tokens": 1500, "system": system,
+            "model": model, "max_tokens": 2500, "system": system,
             "messages": [["role": "user", "content": content]],
             "tools": [["name": "answer", "description": "Return the result.", "input_schema": schema]],
             "tool_choice": ["type": "tool", "name": "answer"],
         ]
-        req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        req.httpBody = try JSONSerialization.data(withJSONObject: body, options: .sortedKeys)
         let (data, resp) = try await URLSession.shared.data(for: req)
         let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
         guard status == 200, let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
@@ -41,12 +41,12 @@ enum Claude {
 
     static let rerankSchema: [String: Any] = [
         "type": "object",
-        "properties": ["picks": ["type": "array", "items": [
+        "properties": ["analysis": ["type": "string"], "picks": ["type": "array", "items": [
             "type": "object",
             "properties": ["item_ids": ["type": "array", "items": ["type": "string"]], "title": ["type": "string"],
                            "occasion": ["type": "string"], "reason": ["type": "string"]],
             "required": ["item_ids", "title", "occasion", "reason"]]]],
-        "required": ["picks"],
+        "required": ["analysis", "picks"],
     ]
 
     static let fieldsSchema: [String: Any] = [
@@ -77,9 +77,9 @@ enum Claude {
 
     static let adviseSchema: [String: Any] = [
         "type": "object",
-        "properties": ["verdict": ["type": "string", "enum": ["buy", "skip", "maybe"]], "reason": ["type": "string"],
+        "properties": ["analysis": ["type": "string"], "verdict": ["type": "string", "enum": ["buy", "skip", "maybe"]], "reason": ["type": "string"],
                        "similar_ids": ["type": "array", "items": ["type": "string"]]],
-        "required": ["verdict", "reason", "similar_ids"],
+        "required": ["analysis", "verdict", "reason", "similar_ids"],
     ]
 
     static func brief(_ i: Item) -> [String: String] {
@@ -92,7 +92,7 @@ enum Claude {
             "considering": brief(candidate), "wardrobe": items.prefix(120).map(brief),
             "rule_check": ["new_outfits_unlocked": rules.unlocked, "typical_for_category": rules.typical, "rule_verdict": rules.verdict],
         ]
-        let sys = "You are the user's personal stylist and shopper, responsible for what goes into their wardrobe so every outfit they build looks classy and put together. They are deciding whether to buy one item. Look at their whole wardrobe and judge honestly, like a friend with taste, not a salesperson. Judge by design, not only color and type: cut, fit, pockets, graphics, formality, material, and the job the item does. Ask whether it would make at least a few strong, rule-following outfits with what they own. Style rules you always follow. Color: build around one to three colors, with neutrals (black, white, grey, navy, beige, camel, olive, brown, cream) as the base and at most one accent. Never combine several loud or clashing colors. Tonal and monochrome looks are good. Match leather tones between shoes and belt or bag. Silhouette: balance volume, so wide or balloon pants go with a fitted or tucked top, and an oversized top goes with slimmer bottoms. A long coat needs a clean line underneath. Layering: lighter to heavier, with one hero piece and the rest quiet. Formality: every piece sits within one step of the others, so no graphic tee, cargo or sporty piece in a dressy look, and no dress shoes with athletic pieces. Details: pockets, logos, graphics and distressing push a piece casual. Weather and occasion come first. Aim for a clean, classy, editorial look, the kind saved on Pinterest, not a costume. Two items do the same job only when they share color, cut, fit and formality level, and the same design family. Minor details like pocket count, stitching or a fly zip do not make an item different, so skip a near copy. A graphic, logo, print or loud design against a plain version is a different item, because the plain one is cleaner and dresses up. A plain white shirt or tee is a classic base that works with tailored jeans, trousers, boots and a coat, so it is not a copy of a graphic one. Say skip if something they own really does the same job, or if it would clash with most of their wardrobe. Say buy if it fills a real gap, such as a formality level, a cut, a color family, a season, or a missing pairing, and works with their pieces. Say maybe if it is close. List the owned item ids it overlaps with in similar_ids, empty if none. Write reason as 1 to 3 short sentences spoken to the user, naming owned items you compare against or would pair it with, and what is the same or different. No hype."
+        let sys = Stylist.buy
         let out = try await call(system: sys, content: [text(String(data: try JSONSerialization.data(withJSONObject: payload), encoding: .utf8) ?? "{}")], schema: adviseSchema)
         guard let v = out["verdict"] as? String, ["buy", "skip", "maybe"].contains(v), let r = out["reason"] as? String, !r.isEmpty else {
             throw APIError(status: 502, message: "Claude returned no advice.")
@@ -109,7 +109,7 @@ enum Claude {
             "style_profile": ["fits": profile.preferredFits, "colors": profile.favoriteColors, "occasions": profile.occasions],
             "wardrobe": wardrobe, "candidates": candidates.map(\.ids),
         ]
-        let sys = "You are the user's personal stylist and shopper. Choose the best outfits from the candidate lists. Each pick must use only ids from the wardrobe, include every pinned id, and keep one item per slot. Judge each item by its design details (field d), not only color and type. Style rules you always follow. Color: build around one to three colors, with neutrals (black, white, grey, navy, beige, camel, olive, brown, cream) as the base and at most one accent. Never combine several loud or clashing colors. Tonal and monochrome looks are good. Match leather tones between shoes and belt or bag. Silhouette: balance volume, so wide or balloon pants go with a fitted or tucked top, and an oversized top goes with slimmer bottoms. A long coat needs a clean line underneath. Layering: lighter to heavier, with one hero piece and the rest quiet. Formality: every piece sits within one step of the others, so no graphic tee, cargo or sporty piece in a dressy look, and no dress shoes with athletic pieces. Details: pockets, logos, graphics and distressing push a piece casual. Weather and occasion come first. Aim for a clean, classy, editorial look, the kind saved on Pinterest, not a costume. Skip any candidate that breaks these rules, and return fewer picks rather than a weak one. Give a short title, an occasion label, and a reason of at most 15 words that names the styling idea. Respect the style profile. If weather is given, favor outfits that suit it."
+        let sys = Stylist.outfits
         let out = try await call(system: sys, content: [text(String(data: try JSONSerialization.data(withJSONObject: payload), encoding: .utf8) ?? "{}")], schema: rerankSchema)
         return (out["picks"] as? [[String: Any]] ?? []).prefix(want).map { p in
             ["ids": (p["item_ids"] as? [String] ?? []).joined(separator: ","), "title": p["title"] as? String ?? "", "occasion": p["occasion"] as? String ?? "", "reason": p["reason"] as? String ?? ""]

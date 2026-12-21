@@ -65,7 +65,7 @@ final class Store {
     }
 
     func rereadAll(progress: (Int, Int) -> Void) async -> Int {
-        let todo = items.filter { $0.details?.isEmpty ?? true }
+        let todo = items
         var done = 0
         for (n, item) in todo.enumerated() {
             progress(n, todo.count)

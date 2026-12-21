@@ -20,14 +20,14 @@ struct SettingsView: View {
                     Text("Used on this phone only. Turns on AI outfit ranking and reading photos, tags and screenshots.")
                 }
                 Section {
-                    Button(rereading ? "Reading..." : "Read design of all items") {
+                    Button(rereading ? "Reading..." : "Re-read all items") {
                         Task {
                             rereading = true; defer { rereading = false }
                             let n = await store.rereadAll { i, total in status = "Reading \(i + 1) of \(total)..." }
-                            status = n == 0 ? "Nothing to read. Every item has details, or no Claude key." : "Read design for \(n) items."
+                            status = n == 0 ? "Nothing was read. Check your Claude key." : "Re-read \(n) items."
                         }
                     }.disabled(rereading || !Claude.ready)
-                } footer: { Text("Claude reads each saved photo for pockets, graphics and cut, and updates formality. Skips items that already have details.") }
+                } footer: { Text("Claude re-reads every saved photo for pockets, graphics and cut, and resets formality from the design. This replaces details and formality you edited by hand.") }
                 if let status { Text(status).font(.footnote).foregroundStyle(Theme.muted) }
                 Section("Style profile") {
                     TextField("Preferred fits (comma separated)", text: $fits)

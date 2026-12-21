@@ -12,6 +12,7 @@
 		2003D373B7EA3FB1EAA2313D /* ItemDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 423DFE408F1BFD51DC6AA582 /* ItemDetailView.swift */; };
 		2863A1E35BEA7E34E769483B /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ECE436DFF34E59EA7D8DF62 /* Components.swift */; };
 		2C1750370AB3983B51E2F4DB /* Rules.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9205D839EF600A1E97B9B1F /* Rules.swift */; };
+		2CF7CCD0799CEB53B5D8244C /* Stylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3BB406D8FE8AE0A658F947 /* Stylist.swift */; };
 		32747CC19AFDCBB07B2BBE0F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECDCF395C183FBAF3DB9841 /* SettingsView.swift */; };
 		39A6C638452B818DE66CEC92 /* Local.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC50D258065C7CABCEC46536 /* Local.swift */; };
 		4393C95BE309B5427E69AA6B /* WeatherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20F741215D526144A95FF5AA /* WeatherView.swift */; };
@@ -86,6 +87,7 @@
 		AED9A746E1800840654FD7CC /* Buy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buy.swift; sourceTree = "<group>"; };
 		AF328AC3F985DBA57BB02D38 /* ClosetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosetApp.swift; sourceTree = "<group>"; };
 		B5B21BFE04C10F17BED08D50 /* ClosetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClosetView.swift; sourceTree = "<group>"; };
+		BC3BB406D8FE8AE0A658F947 /* Stylist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stylist.swift; sourceTree = "<group>"; };
 		C0D3391AE1A7B93795B5AC92 /* LookbookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LookbookView.swift; sourceTree = "<group>"; };
 		C1531989C07874EC0A111004 /* AddItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddItemView.swift; sourceTree = "<group>"; };
 		CC50D258065C7CABCEC46536 /* Local.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Local.swift; sourceTree = "<group>"; };
@@ -211,6 +213,7 @@
 			children = (
 				AB792B449CAADEA12EE69D94 /* Claude.swift */,
 				CC50D258065C7CABCEC46536 /* Local.swift */,
+				BC3BB406D8FE8AE0A658F947 /* Stylist.swift */,
 			);
 			path = API;
 			sourceTree = "<group>";
@@ -332,6 +335,7 @@
 				32747CC19AFDCBB07B2BBE0F /* SettingsView.swift in Sources */,
 				4DE3738AA417B96186AB1CA2 /* SlotPicker.swift in Sources */,
 				06E795B814F29A7E6A8B52F7 /* Store.swift in Sources */,
+				2CF7CCD0799CEB53B5D8244C /* Stylist.swift in Sources */,
 				BD962C79120CCEDFFC588CAA /* SuggestionsView.swift in Sources */,
 				ABE8B96DA29F028973EBD510 /* Theme.swift in Sources */,
 				6BFF34E9B2294B62FE2E3849 /* TryOn.swift in Sources */,
