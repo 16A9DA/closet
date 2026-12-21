@@ -27,14 +27,15 @@ struct Brain {
     var items: [Item]
     var profile = StyleProfile()
 
-    func suggest(fixed: [String], occasion: String? = nil, count: Int = 3) async throws -> SuggestOut {
-        let items = items
-        return try await run(fixed: fixed, occasion: occasion, count: count, weather: nil)
+    func suggest(fixed: [String], occasion: String? = nil, dress: Dress? = nil, count: Int = 3) async throws -> SuggestOut {
+        try await run(fixed: fixed, occasion: occasion, count: count, weather: nil, dress: dress)
     }
 
-    func run(fixed: [String], occasion: String?, count: Int, weather: Weather?) async throws -> SuggestOut {
+    func run(fixed: [String], occasion: String?, count: Int, weather: Weather?, dress: Dress? = nil) async throws -> SuggestOut {
         let items = items, profile = profile
-        let cands = try await Task.detached { try Scorer(items, weather: weather).generate(fixed: fixed) }.value
+        var cands = try await Task.detached { try Scorer(items, weather: weather).generate(fixed: fixed, count: dress == nil ? 15 : 60, beam: dress == nil ? 24 : 60) }.value
+        let occasion = occasion ?? dress?.rawValue
+        if let dress { cands = cands.filter { dress.allows($0.items) } }
         let base = try Brain.outfits(items, fixed: fixed, occasion: occasion, count: count, weather: weather, cands: cands)
         guard Claude.ready, !cands.isEmpty else { return SuggestOut(outfits: base, aiRanked: false) }
         for _ in 0..<2 {

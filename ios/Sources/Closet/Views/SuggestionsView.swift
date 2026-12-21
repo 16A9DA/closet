@@ -7,6 +7,7 @@ struct SuggestionsView: View {
     @State private var errorText: String?
     @State private var loading = true
     @State private var preview: PreviewTarget?
+    @State private var dress: Dress?
 
     var body: some View {
         ScrollView {
@@ -18,9 +19,13 @@ struct SuggestionsView: View {
                     if !result.aiRanked && !result.outfits.isEmpty {
                         Text(Claude.ready ? "Claude was unavailable. Ranked by rules." : "Add your Claude key in Settings for AI ranking.").font(.footnote).foregroundStyle(Theme.muted)
                     }
-                        Text(result.outfits.isEmpty ? "Not enough pieces yet." : "\(result.outfits.count) outfit\(result.outfits.count == 1 ? "" : "s") from your closet.")
+                        Text(result.outfits.isEmpty ? (dress.map { "No \($0.rawValue.lowercased()) look possible. Add more \($0.rawValue.lowercased()) pieces." } ?? "Not enough pieces yet.") : "\(result.outfits.count) outfit\(result.outfits.count == 1 ? "" : "s") from your closet.")
                             .font(.system(size: 14)).foregroundStyle(Theme.muted)
                     }
+                }
+                HStack(spacing: 8) {
+                    CategoryChip(label: "Any", selected: dress == nil) { dress = nil }
+                    ForEach(Dress.allCases) { d in CategoryChip(label: d.rawValue, selected: dress == d) { dress = d } }
                 }
                 HStack(spacing: 12) {
                     ItemImage(item: anchor).padding(8).frame(width: 96, height: 96).background(Theme.photo, in: RoundedRectangle(cornerRadius: 16))
@@ -49,13 +54,13 @@ struct SuggestionsView: View {
         }
         .background(Theme.bg)
         .navigationTitle("Outfits").navigationBarTitleDisplayMode(.inline)
-        .task { await load() }
+        .task(id: dress) { await load() }
         .sheet(item: $preview) { PreviewView(items: $0.items) }
     }
 
     private func load() async {
-        loading = true; defer { loading = false }
-        do { result = try await store.api.suggest(fixed: [anchor.id], count: 3) } catch { errorText = error.localizedDescription }
+        loading = true; errorText = nil; defer { loading = false }
+        do { result = try await store.api.suggest(fixed: [anchor.id], dress: dress, count: 3) } catch { errorText = error.localizedDescription }
     }
 }
 

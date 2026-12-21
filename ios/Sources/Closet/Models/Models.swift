@@ -34,6 +34,21 @@ enum Fit: String, Codable, CaseIterable, Identifiable {
 enum Source: String, Codable { case photo, tag, screenshot, link }
 enum Mode: String, Codable { case anchor, builder, surprise }
 
+enum Dress: String, CaseIterable, Identifiable {
+    case casual = "Casual", semi = "Semi formal", formal = "Formal"
+    var id: String { rawValue }
+
+    func allows(_ items: [Item]) -> Bool {
+        let f = items.map(\.formality)
+        let avg = Double(f.reduce(0, +)) / Double(max(f.count, 1))
+        switch self {
+        case .formal: return avg >= 4 && f.min()! >= 3
+        case .semi: return avg >= 3 && avg < 4.5 && f.min()! >= 2
+        case .casual: return avg < 3
+        }
+    }
+}
+
 struct Item: Codable, Identifiable, Hashable {
     var id: String
     var name: String
