@@ -29,7 +29,9 @@ enum Buy {
 
     static func sameStyle(_ a: Item, _ b: Item) -> Bool {
         let ka = style(a), kb = style(b)
-        return (ka == kb || ka == "neutral" || kb == "neutral") && design(a) == design(b)
+        let fits = Fit.allCases
+        let close = abs(fits.firstIndex(of: a.fit)! - fits.firstIndex(of: b.fit)!) <= 1
+        return (ka == kb || ka == "neutral" || kb == "neutral") && design(a) == design(b) && close
     }
 
     static func isDuplicate(_ a: Item, _ b: Item) -> Bool {
