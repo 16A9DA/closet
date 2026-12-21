@@ -13,7 +13,8 @@ enum Buy {
     static func design(_ i: Item) -> Set<String> {
         let t = "\(i.subtype) \(i.name) \(i.details ?? "") \(i.pattern)".lowercased()
         var m = Set(markers.filter { t.contains($0) })
-        if i.category == .bottom || m.contains("cargo") { m.remove("pocket") }
+        if i.category == .bottom { m.subtract(["pocket", "zip"]) }
+        if m.contains("cargo") { m.remove("pocket") }
         return m
     }
 
