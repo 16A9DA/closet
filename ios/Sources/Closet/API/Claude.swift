@@ -62,7 +62,7 @@ enum Claude {
         ],
     ]
 
-    static let extractSystem = "Extract clothing item attributes. Fill only what is visible or stated; leave unknown fields out. details lists visible design features that affect where it can be worn: pockets (chest, patch, cargo), graphics, logos, prints, collar or neckline, buttons or zip, cuffs, distressing, stitching, sheen, cut. Keep it one short line. Formality must reflect the design, not just the garment type: a plain tee is 2, a tee with chest pockets, a graphic, or a logo is 1 to 2, a sleek dress shirt is 4 to 5. formality and warmth are integers 1 to 5. bbox is the garment bounding box as fractions of image width and height."
+    static let extractSystem = Stylist.extract
 
     static func extract(images: [Data], text t: String) async throws -> Suggested {
         guard ready else { throw APIError(status: 0, message: "Add your Claude key in Settings to read photos.") }

@@ -54,14 +54,14 @@ final class Store {
         write(items, "items.json")
     }
 
-    func readDesign(_ item: Item) async -> (details: String, formality: Int?)? {
+    func readDesign(_ item: Item) async -> Suggested? {
         guard Claude.ready, let img = ImageStore.shared.cached(item.imagePath) else { return nil }
         let flat = UIGraphicsImageRenderer(size: img.size).image { c in
             UIColor.white.setFill(); c.fill(CGRect(origin: .zero, size: img.size)); img.draw(at: .zero)
         }
         guard let data = flat.jpegData(compressionQuality: 0.8),
-              let s = try? await api.analyze(images: [data], ocr: ""), let d = s.details, !d.isEmpty else { return nil }
-        return (d, s.formality)
+              let s = try? await api.analyze(images: [data], ocr: ""), !(s.details ?? "").isEmpty else { return nil }
+        return s
     }
 
     func rereadAll(progress: (Int, Int) -> Void) async -> Int {
@@ -70,8 +70,14 @@ final class Store {
         for (n, item) in todo.enumerated() {
             progress(n, todo.count)
             guard let r = await readDesign(item), let idx = items.firstIndex(where: { $0.id == item.id }) else { continue }
-            items[idx].details = r.details
-            if let f = r.formality { items[idx].formality = f }
+            var d = Draft(items[idx])
+            d.details = r.details ?? ""
+            if let v = r.subtype, !v.isEmpty { d.subtype = v }
+            if let v = r.pattern, !v.isEmpty { d.pattern = v }
+            if let v = r.fit { d.fit = v }
+            if let v = r.formality { d.formality = v }
+            if let v = r.warmth { d.warmth = v }
+            items[idx].apply(d)
             items[idx].updatedAt = stamp()
             write(items, "items.json")
             done += 1

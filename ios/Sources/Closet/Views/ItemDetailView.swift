@@ -121,7 +121,7 @@ struct EditItemView: View {
         guard item.details?.isEmpty ?? true else { return }
         reading = true; defer { reading = false }
         guard let r = await store.readDesign(item) else { return }
-        draft.details = r.details
+        draft.details = r.details ?? ""
         if let f = r.formality { draft.formality = f }
     }
 }

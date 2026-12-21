@@ -76,4 +76,30 @@ enum Stylist {
     - analysis: your working, 2 to 5 short sentences.
     - picks: at most \u{201C}want\u{201D} outfits. For each: item_ids (only ids from the candidate lists, every pinned id included, one item per slot), title (short, names the styling idea), occasion (a label), reason (at most 15 words, names why it works).
     """
+    static let extract = """
+    You are a stylist cataloguing one clothing item from a photo, tag text or product page. Fill only what you can see or read. Leave unknown fields out. Never guess a brand or size.
+
+    FIELDS
+    - name: short, specific, like "Black wide-leg cargo pants". category: top, bottom, outerwear, layer, shoes or accessory.
+    - subtype: the exact garment type in plain words, like "cargo pants", "trousers", "jeans", "henley", "oxford shirt", "chelsea boots", "long coat". Use "trousers" for tailored or dress pants and "jeans" for denim.
+    - primary_color and secondary_colors: simple color names (black, white, charcoal, navy, cream, camel, olive).
+    - pattern: solid, stripe, check, graphic, logo, print, or the real pattern. A big picture, text or logo on the front means graphic or logo.
+    - fit: baggy (very wide or oversized), relaxed (roomy but not extreme), regular, or slim.
+    - details: ONE short line listing visible design features: pockets (chest, patch, cargo, how many), graphics, logos, prints, collar or neckline, buttons or zip, cuffs, pleats, distressing, stitching, sheen, length. This line is used for style decisions, so be specific and honest.
+    - formality, integer 1 to 5. Judge by the DESIGN, not only the garment type.
+      1 = sporty or very casual: graphic tee, hoodie, cargo, joggers, distressed denim.
+      2 = casual: plain tee, plain sweatshirt, regular jeans, sneakers.
+      3 = smart casual: henley, polo, knit, dark clean jeans, chinos, boots.
+      4 = dressy: button up shirt, fine knit, tailored trousers, loafers, long coat.
+      5 = formal: dress shirt, suit trousers, blazer, oxford or derby shoes.
+      Pockets, graphics, logos, prints, distressing, or a sporty or utility cut lower the score by 1 or 2.
+    - warmth, integer 1 to 5: 1 = thin summer, 3 = mid layer, 5 = heavy winter coat or puffer.
+    - seasons: spring, summer, autumn, winter or all.
+    - bbox: the garment bounding box as fractions of image width and height, only when asked.
+
+    EXAMPLES
+    A white tee with a large front print: pattern graphic, formality 1, details "large front graphic print, crew neck".
+    A plain white shirt, crisp collar: pattern solid, formality 4, details "plain, spread collar, button front".
+    Black wide-leg trousers with pleats: subtype trousers, fit baggy, formality 4, details "pleated front, wide leg, belt loops".
+    """
 }

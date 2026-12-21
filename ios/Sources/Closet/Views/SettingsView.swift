@@ -27,7 +27,7 @@ struct SettingsView: View {
                             status = n == 0 ? "Nothing was read. Check your Claude key." : "Re-read \(n) items."
                         }
                     }.disabled(rereading || !Claude.ready)
-                } footer: { Text("Claude re-reads every saved photo for pockets, graphics and cut, and resets formality from the design. This replaces details and formality you edited by hand.") }
+                } footer: { Text("Claude re-reads every saved photo with the latest stylist criteria and updates type, fit, pattern, design details, formality and warmth. Name, color, brand and size stay. Replaces those fields if you edited them by hand.") }
                 if let status { Text(status).font(.footnote).foregroundStyle(Theme.muted) }
                 Section("Style profile") {
                     TextField("Preferred fits (comma separated)", text: $fits)
